@@ -1,5 +1,5 @@
 {
-  "static_sources": 196,
+  "static_sources": 201,
   "missing_static": {},
   "dynamic_compositions_for_manual_audit": [
     {
@@ -55,6 +55,82 @@
       "expression": "\"Private DLSS SR: \" + g.dlss->Error()"
     },
     {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:100",
+      "expression": "\"; Pass \" + std::to_string(pass + i + 1) + \": re-applied\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:134",
+      "expression": "child.nr.failed ? child.nr.reason\n                                           : !child.enlargementStatus.empty() ? child.enlargementStatus\n                                           : child.nr.spatialFallback ? child.nr.spatialFallbackReason\n                                                                      : \"waiting for model initialization\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:138",
+      "expression": "\"Pass \" + std::to_string(pass + 1) + \": \" + reason"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:144",
+      "expression": "\"Pass \" + std::to_string(pass + 1) + \": \" +\n                                        std::to_string(child.nr.workWidth) + \"x\" + std::to_string(child.nr.workHeight)"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:149",
+      "expression": "std::string(\" (spatial fallback: \") + child.nr.spatialFallbackReason + \")\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:152",
+      "expression": "\" (spatial unavailable: \" + child.nr.spatialLayout.reason + \")\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:64",
+      "expression": "independentSpatialStatus.empty() ? \"Preparing independent pass profiles\"\n                                                        : independentSpatialStatus"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:69",
+      "expression": "\"Unavailable: \" + nr.spatialLayout.reason"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:71",
+      "expression": "std::string(\"Fallback to ordinary NR: \") + nr.spatialFallbackReason"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:73",
+      "expression": "\"DX12 peripheral compression: \" + std::to_string(nr.spatialLayout.ordinaryW) + \"x\" +\n                            std::to_string(nr.spatialLayout.ordinaryH) + \" -> \" +\n                            std::to_string(nr.spatialLayout.modelW) + \"x\" + std::to_string(nr.spatialLayout.modelH)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:71",
+      "expression": "std::format(\"Pass {}: DLSS enlargement requires the DX12 processing path.\", i + 1)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:119",
+      "expression": "std::format(\"Could not allocate Vulkan pass {}.\", i + 1)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:189",
+      "expression": "std::format(\"Pass {}: re-apply failed\", i + 2 - run)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:211",
+      "expression": "std::format(\"Pass {}: proxy clamp failed\", i + 1)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:261",
+      "expression": "std::format(\"Pass {}: {}\", i + 1,\n                    pass.model->state.failed ? pass.model->state.reason : \"waiting for model creation\")"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:286",
+      "expression": "std::format(\"Pass {}: proxy clamp failed\", i + 1)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:305",
+      "expression": "std::format(\"Pass {}: {}\", i + 1, pass.model->state.spatialStatus)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:535",
+      "expression": "depthInfo.ImageView == VK_NULL_HANDLE\n                                  ? \"Spatial compression unavailable: depth guide not captured\"\n                                  : \"Spatial compression unavailable: Vulkan shader pipeline failed\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:546",
+      "expression": "std::format(\"Spatial compression {}x{} → {}x{} ({:.1f}% pixels)\", spatial.ordinaryW,\n                                              spatial.ordinaryH, spatial.modelW, spatial.modelH,\n                                              100.0 * double(spatial.modelW) * spatial.modelH /\n                                                  (double(spatial.ordinaryW) * spatial.ordinaryH))"
+    },
+    {
       "location": "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:180",
       "expression": "\"Calibration did not start: \" + why"
     },
@@ -77,6 +153,38 @@
     {
       "location": "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:422",
       "expression": "\"Calibration stopped: \" + why + \" The settings are as they were.\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:291",
+      "expression": "std::format(\"Skin is {:.1f} % of the held frame, too little (or too much) to set the skin \"\n                                       \"and environment sliders: they were left as they were. Hold a frame with a \"\n                                       \"face in view.\",\n                                       run.mask.share * 100.0)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:295",
+      "expression": "info->paramCount ? \"(\" + name + \") passes its \" + std::to_string(info->paramCount) +\n                                     \" arguments one by one, not as one parameter block\"\n                               : \"(\" + name + \") has no parameter block\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:299",
+      "expression": "\"(\" + name + \") has a \" + std::to_string(size) + \"-byte parameter block\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:306",
+      "expression": "\"launch \" + std::to_string(at) + \" \" + why"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:467",
+      "expression": "\"FP8 model unavailable: \" + (set < kMaxSets && !s.sets[set].failure.empty()\n                                               ? s.sets[set].failure\n                                               : \"fp8/fp8_set\" + std::to_string(set) + \".txt and .bin\")"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:528",
+      "expression": "\"the evaluation ended after \" + std::to_string(a.index) +\n                                    \" launches, Model A's network has \" + std::to_string(set.launches.size())"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:531",
+      "expression": "std::to_string(a.replaced) + \" of the \" + std::to_string(set.weighted) +\n                                    \" weight records were the set's\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:535",
+      "expression": "\"FP8 set \" + std::to_string(a.set) + \": \" + a.reason"
     },
     {
       "location": "OptiScaler/dlssnr/NrHost_Vk.cpp:18",
@@ -157,6 +265,26 @@
     {
       "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1336",
       "expression": "\"the evaluation ended after \" + std::to_string(count) + \" launches\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1294",
+      "expression": "s.frameReason.empty() ? \"Off: first pass not recognised\" : s.frameReason"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1296",
+      "expression": "std::string(\"Off: \") + CutName(s.cut) + \" not supported for \" + VariantName(s.variant)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1308",
+      "expression": "std::string(\"Off: no snapshot of \") + CutName(s.cut)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1376",
+      "expression": "\"Off after failure: \" + s.latchReason"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1383",
+      "expression": "\"Borrowing: \" + names + \" (\" + VariantName(s.variant) + \", \" +\n                       (s.templ.launches.front().ownedPlan ? \"native NVFP4\" : Tb::kVariants[s.variant].runtimeName) +\n                       \")\""
     }
   ],
   "note": "Vendor/runtime error payloads and unrecognized future text intentionally fall back to English; this audit does not claim game-tested coverage."

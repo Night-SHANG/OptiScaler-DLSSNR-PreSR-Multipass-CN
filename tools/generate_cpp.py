@@ -65,7 +65,10 @@ def render_status_header(data: dict) -> str:
     lines = ['// Generated display-only status translations.', '#pragma once',
              '#include "../StatusLocalization.h"', 'namespace OptiScalerCN::Generated {',
              'inline constexpr Status::Entry kStatusTranslations[] = {']
-    for row in rows:
+    # The runtime matches exact strings first, then scans the pattern table.
+    # A catch-all such as "Off: {}" must not shadow a more precise sentence.
+    for row in sorted(rows, key=lambda r: (bool(r.get("pattern")),
+                                           -len(r["source"].replace("{}", "")) if r.get("pattern") else 0)):
         source, text = row['source'], row['text']
         if source in seen or not text:
             raise ValueError('duplicate or empty status translation')

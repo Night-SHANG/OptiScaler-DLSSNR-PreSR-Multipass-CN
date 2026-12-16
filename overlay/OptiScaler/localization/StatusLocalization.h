@@ -33,7 +33,7 @@ inline bool Match(std::string_view input, std::string_view pattern, std::vector<
 template<std::size_t N>
 std::string Translate(std::string_view input, const Entry (&entries)[N], bool chinese = true, unsigned depth = 0)
 {
-    if (!chinese || depth > 2) return std::string(input);
+    if (!chinese || depth > 3) return std::string(input);
     for (const auto& entry : entries)
         if (!entry.pattern && input == entry.source) return entry.text;
     for (const auto& entry : entries)
@@ -56,7 +56,9 @@ std::string Translate(std::string_view input, const Entry (&entries)[N], bool ch
             const auto parameter = values[value++];
             if (key == "Calibration did not start: {}" ||
                 key == "Calibration stopped: {} The settings are as they were." ||
-                key == "Off after failure: {}" || key == "Off: {}")
+                key == "Off after failure: {}" || key == "Off: {}" ||
+                key == " (spatial fallback: {})" || key == " (spatial unavailable: {})" ||
+                (value == 2 && (key == "Pass {}: {}" || key == "FP8 set {}: {}" || key == "launch {} {}")))
                 output += Translate(parameter, entries, true, depth + 1);
             else
                 output += parameter;
@@ -65,6 +67,27 @@ std::string Translate(std::string_view input, const Entry (&entries)[N], bool ch
         if (value == values.size()) return output;
     }
     return std::string(input);
+}
+
+// Independent passes append a per-pass resolution and an optional spatial
+// diagnosis. Only split on the upstream separator, not arbitrary error text.
+template<std::size_t N>
+std::string PassChain(std::string_view input, const Entry (&entries)[N])
+{
+    std::string out;
+    while (!input.empty())
+    {
+        const auto end = input.find("; Pass ");
+        const auto part = input.substr(0, end);
+        auto suffix = part.find(" (spatial ");
+        if (suffix == std::string_view::npos) suffix = part.find(" (peripheral compression)");
+        out += Translate(part.substr(0, suffix), entries);
+        if (suffix != std::string_view::npos) out += Translate(part.substr(suffix), entries);
+        if (end == std::string_view::npos) break;
+        out += "; ";
+        input.remove_prefix(end + 2);
+    }
+    return out;
 }
 
 // The calibrator appends independently formatted sentences, then a list of

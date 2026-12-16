@@ -39,6 +39,16 @@ class StatusLocalizationTests(unittest.TestCase):
             exact,dynamic=inventory(root)
             self.assertEqual({'waiting','failure','reason','active','inactive'},set(exact))
             self.assertEqual([],dynamic)
+    def test_nested_pass_status_producers_and_append(self):
+        from audit_status_sources import inventory
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);scope=root/'OptiScaler/dlssnr';scope.mkdir(parents=True)
+            (scope/'NrFp8_Vk.cpp').write_text('why = "model"; independentStatus = "waiting"; '
+                                             'independentSpatialStatus += "; "; '
+                                             'state.spatialStatus += std::format("Pass {}: {}", n, msg);')
+            exact,dynamic=inventory(root)
+            self.assertEqual({'model','waiting'},set(exact))
+            self.assertEqual(['std::format("Pass {}: {}", n, msg)'],[d['expression'] for d in dynamic])
     @unittest.skipUnless(shutil.which('g++'),'portable C++ compiler unavailable')
     def test_real_resource_runtime_fallback_and_parameter_bytes(self):
         with tempfile.TemporaryDirectory() as td:
@@ -56,6 +66,14 @@ int main() {
  assert(OptiScalerCN::Loc::DS("private DLSS SR created; waiting for a later submission epoch [1:1 pass 2.35 ms, private SR 1.20 ms]")=="独立 DLSS SR 已创建；正在等待后续提交周期 [1:1 Pass 2.35 ms，独立 SR 1.20 ms]");
  assert(OptiScalerCN::Loc::DS("unknown status [1:1 pass 2.35 ms]")=="unknown status [1:1 pass 2.35 ms]");
  using OptiScalerCN::Loc::DS;
+ assert(DS("Pass 2: proxy clamp failed")=="第 2 遍：代理限幅失败");
+ assert(DS("Pass 1: 640x360 (spatial unavailable: invalid frame or global scale); Pass 2: re-applied; Pass 3: 640x360 (peripheral compression)") ==
+        "第 1 遍：640x360（空间压缩不可用：帧或全局缩放无效）; 第 2 遍：已重新应用; 第 3 遍：640x360（周边压缩）");
+ assert(DS("Pass 2: 1920x1080 (spatial fallback: the spatial shader or textures could not be created)") ==
+        "第 2 遍：1920x1080（空间压缩回退：无法创建空间着色器或纹理）");
+ assert(DS("Pass 2: FP8 set 3: launch 4 (sgemm) has a 512-byte parameter block") ==
+        "第 2 遍：FP8 第 3 组：第 4 次启动：（sgemm）的参数块为 512 字节");
+ assert(DS("Pass 2: Driver -2100 (Device ID)")=="第 2 遍：Driver -2100 (Device ID)");
  assert(DS("Calibration did not start: There is no preset named \"Off\".")=="未启动校准：找不到名为“Off”的预设。");
  assert(DS("Off after failure: out of memory")=="失败后已关闭：内存不足");
  assert(DS("Calibrated pass 2 to \"Off\" with 70 measurements. Likeness: 1 dB before, 2 dB after. Intensity 0.50 -> 0.70, Local tone 0.00 -> 0.10.") ==
@@ -65,6 +83,7 @@ int main() {
  assert(complex.find("34 dB") != std::string::npos && complex.find("已启用") != std::string::npos);
  assert(complex.find("before") == std::string::npos && complex.find("Likeness") == std::string::npos);
  OptiScalerCN::Loc::detail::activeLanguage="en-US";
+ assert(DS("Pass 2: proxy clamp failed; Pass 3: re-applied")=="Pass 2: proxy clamp failed; Pass 3: re-applied");
  assert(DS("Calibrated pass 2 to \"Off\" with 70 measurements.")=="Calibrated pass 2 to \"Off\" with 70 measurements.");
  OptiScalerCN::Loc::detail::activeLanguage="zh-CN";
  const auto& rows = OptiScalerCN::Generated::kStatusTranslations;

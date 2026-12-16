@@ -23,4 +23,4 @@ class GeneratedTables(unittest.TestCase):
                 subprocess.run(['g++', '-std=c++20', '-Wall', '-Wextra', '-Werror',
                                 '-I', work, str(ROOT/'tests/verify_generated.cpp'),
                                 '-o', str(exe)], check=True)
-                subprocess.run([str(exe)], check=True, capture_output=True)
+                subprocess.run([str(exe)], check=True, stdout=subprocess.PIPE)

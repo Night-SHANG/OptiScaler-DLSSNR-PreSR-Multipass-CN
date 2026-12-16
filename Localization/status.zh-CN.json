@@ -4163,6 +4163,256 @@
         "OptiScaler/framegen/dlssg/MfgUnlockPtx.h:577"
       ],
       "source_hash": "0ba66f6ca2cbf6d89f4837650e59b68e03e30141dc7d207ad8f03d80f081db5e"
+    },
+    {
+      "source": "waiting for model initialization",
+      "text": "正在等待模型初始化",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:137"
+      ],
+      "source_hash": "12ddb5484c4245be674ee7122242e5b2d9e02875dbdfe7d4ae6ef57f9c146c75"
+    },
+    {
+      "source": "Preparing independent pass profiles",
+      "text": "正在准备各遍的独立配置",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:64"
+      ],
+      "source_hash": "3697b3da16ce2322d21ea93f103ea8c9740de33c99142316fbc45f1b5b3dd95a"
+    },
+    {
+      "source": "Independent pass reconstruction could not complete",
+      "text": "无法完成独立多遍重建",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:271"
+      ],
+      "source_hash": "64755d63939627002efe172c273412630f913577d699620a6cf38a2e802d275f"
+    },
+    {
+      "source": "Pass {}: DLSS enlargement requires the DX12 processing path.",
+      "text": "第 {} 遍：DLSS 放大需要使用 DX12 处理路径。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:72"
+      ],
+      "source_hash": "1cc67ebfb8cd351e19fa9f2eea8e701943c71acc3a441e3c08aa62bde86412a6"
+    },
+    {
+      "source": "Could not allocate Vulkan pass {}.",
+      "text": "无法为 Vulkan 第 {} 遍分配资源。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:119"
+      ],
+      "source_hash": "f3f133b8f7ea92c1464b016e401bf785c217d8df8215e15b87a336e5b4dd3eea"
+    },
+    {
+      "source": "Pass {}: re-apply failed",
+      "text": "第 {} 遍：重新应用失败",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:189"
+      ],
+      "source_hash": "1788ab11d7fa33714721aac669244a62773919c133366eb42235a72994f37d3b"
+    },
+    {
+      "source": "Pass {}: proxy clamp failed",
+      "text": "第 {} 遍：代理限幅失败",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:211"
+      ],
+      "source_hash": "7e2a9f9c63a7649f92a1b68246c56e077573026f7ca5934120c0bcd514fe40d2"
+    },
+    {
+      "source": "Pass {}: {}",
+      "text": "第 {} 遍：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:261"
+      ],
+      "source_hash": "049b8568d7b3aed239a66b6456b7814ac99a2eab89920c5f30f56cf60d7a788e"
+    },
+    {
+      "source": "waiting for model creation",
+      "text": "正在等待创建模型",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:262"
+      ],
+      "source_hash": "abddeabb8474f56c5306cc75d50ba13f47196e09be6c0a8e45e675961389215e"
+    },
+    {
+      "source": "Spatial compression unavailable: depth guide not captured",
+      "text": "空间压缩不可用：未捕获深度引导数据",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:536"
+      ],
+      "source_hash": "6ef73e4191e71b1d4b7db68f1e7ac6fb799fae47c40483ea845a43c3d1c8c6f0"
+    },
+    {
+      "source": "launch {} {}",
+      "text": "第 {} 次启动：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:306"
+      ],
+      "source_hash": "7fa3e5059d5aad143797011785096bdf4f9d58b48dd93f790ca6925ad71a1a1b"
+    },
+    {
+      "source": "the evaluation ended after {} launches, Model A's network has {}",
+      "text": "计算在 {} 次启动后结束，但模型 A 的网络需要 {} 次",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:528"
+      ],
+      "source_hash": "694ff063407e1ea64ca3b81ae3cef1b50d8ffc093dc450fd9152bb18791a365e"
+    },
+    {
+      "source": "{} of the {} weight records were the set's",
+      "text": "使用了该组的 {} 条权重记录，共 {} 条",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:531"
+      ],
+      "source_hash": "f7481082ec9aabac57677b0ca26534a24080ca7541a48b1bf3983bb1993fd9b6"
+    },
+    {
+      "source": "re-applied",
+      "text": "已重新应用",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:100"
+      ],
+      "source_hash": "7a8a0c1253bff47728dbb852a62109e97ca049b69865965d77ac42e7d5b1cc21"
+    },
+    {
+      "source": " (spatial fallback: {})",
+      "text": "（空间压缩回退：{}）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:150"
+      ],
+      "source_hash": "aef220e23b4371b2e11521cdb29af13d6b1b1ddbe558d5754992217a0f980636"
+    },
+    {
+      "source": " (spatial unavailable: {})",
+      "text": "（空间压缩不可用：{}）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:152"
+      ],
+      "source_hash": "0f166461b8f0f3036cfe1395f2a830eb5ef3ca2a9da9d53a0c3cbfc8472610de"
+    },
+    {
+      "source": " (peripheral compression)",
+      "text": "（周边压缩）",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:154"
+      ],
+      "source_hash": "6a8fb78d75dc1966143b8bd09ebb4d220f02f5e001e84c5be413ec0814cad688"
+    },
+    {
+      "source": "FP8 set {}: {}",
+      "text": "FP8 第 {} 组：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:535"
+      ],
+      "source_hash": "3a30adcc5d2f039f2ec6a4bb75eaa3a33def3f737b66fb31f2e0d5ee92427165"
+    },
+    {
+      "source": "the FP8 evaluation was not armed",
+      "text": "FP8 计算尚未就绪",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:517"
+      ],
+      "source_hash": "aab8bc21568920126c2be6c039d5b35ad93bee031302e17b6736875f964012d3"
+    },
+    {
+      "source": "the FP8 asset folder cannot change while a device holds its weights",
+      "text": "设备仍在使用权重时不能更改 FP8 资源目录",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:451"
+      ],
+      "source_hash": "ebc7fd0e0c6bc68846ee55bd36d028bfce8b237e1cd9340431fe1b4bdefac45f"
+    },
+    {
+      "source": "Enable NR before Vulkan device creation. FP8 pass-in-one models need the device's kernel launches.",
+      "text": "请在创建 Vulkan 设备前启用 NR。FP8 合一模型需要使用设备的内核启动功能。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:462"
+      ],
+      "source_hash": "e9c70862a91a64b12f1d319c49d03d14469344e3feb960db56519299985c193c"
+    },
+    {
+      "source": "({}) passes its {} arguments one by one, not as one parameter block",
+      "text": "（{}）逐个传入了 {} 个参数，未使用单个参数块",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:295"
+      ],
+      "source_hash": "13627540d902b8a3bfd2386ed4a3411d1797047a59106e52e0229b1f4e69d913"
+    },
+    {
+      "source": "({}) has no parameter block",
+      "text": "（{}）没有参数块",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:297"
+      ],
+      "source_hash": "96aa1fc8b304066c350b858bca16d7ae991ac2782d67efa1c1aabd633a2a6f54"
+    },
+    {
+      "source": "({}) has a {}-byte parameter block",
+      "text": "（{}）的参数块为 {} 字节",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:299"
+      ],
+      "source_hash": "d1b7ff294c7d976b4622d0753eeb4d4eb86e946dfee35f3bdf67dce14bf4dc87"
+    },
+    {
+      "source": "is {}, Model A's is {}",
+      "text": "当前为 {}，模型 A 为 {}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "standalone/NrCapture/nvfp4/NrFp8Sets.h:157"
+      ],
+      "source_hash": "1d7b6f36ae66b7713477ce0e42b11f0499358439ba8c19ceedfc99f7e7e9caa9"
     }
   ]
 }

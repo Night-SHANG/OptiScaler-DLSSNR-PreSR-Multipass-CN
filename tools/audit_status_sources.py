@@ -35,11 +35,17 @@ def inventory(root: Path):
                 for _,_,source,_ in _string_literals_in_region(text,a,b):
                     if source:exact.setdefault(source,[]).append(loc)
             elif '+' in masked[a:b]:dynamic.append({'location':loc,'expression':expr})
-        for match in re.finditer(r'\b(?:reason|spatialStatus|spatialFallbackReason|enlargementStatus|failureReason|compareNote|skinNote|status)\s*=(?!=)',masked):
+        extra = '|why' if path.name == 'NrFp8_Vk.cpp' else ''
+        for match in re.finditer(r'\b(?:reason|spatialStatus|spatialFallbackReason|enlargementStatus|failureReason|compareNote|skinNote|status|independentStatus|independentSpatialStatus'+extra+r')\s*\+?=(?!=)',masked):
             end=masked.find(';',match.end())
             if end<0:continue
-            source=extract_string_expression(text[match.end():end].strip())
-            if source:exact.setdefault(source,[]).append(f'{rel}:{text.count(chr(10),0,match.end())+1}')
+            expr=text[match.end():end].strip()
+            source=extract_string_expression(expr)
+            loc=f'{rel}:{text.count(chr(10),0,match.end())+1}'
+            if source and source != '; ':
+                exact.setdefault(source,[]).append(loc)
+            elif '"' in expr and any(x in masked[match.end():end] for x in ('+', '?', 'format(')):
+                dynamic.append({'location':loc,'expression':expr})
     # Displayed by RenderAdaUnlockOptions. This is a read-only audit; no
     # instrumentation of the frame-generation provider or its private keys.
     for name in ('MfgUnlock.cpp', 'MfgUnlockFlip.h', 'MfgUnlockPtx.h'):

@@ -241,6 +241,8 @@ inline std::string DS(std::string_view english)
 {
     Initialize();
     const bool chinese = detail::activeLanguage == "zh-CN";
+    if (chinese && english.starts_with("Pass "))
+        return Status::PassChain(english, Generated::kStatusTranslations);
     if (chinese && english.starts_with("Calibrated pass "))
         return Status::Calibration(english, Generated::kStatusTranslations);
     // Timing is appended by the upstream display accessor, never stored in logs.

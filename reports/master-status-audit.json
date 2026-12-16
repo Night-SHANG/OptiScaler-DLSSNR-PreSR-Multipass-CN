@@ -53,6 +53,22 @@
     {
       "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Enlarge.cpp:193",
       "expression": "\"Private DLSS SR: \" + g.dlss->Error()"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:58",
+      "expression": "\"Unavailable: \" + nr.spatialLayout.reason"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:60",
+      "expression": "std::string(\"Fallback to ordinary NR: \") + nr.spatialFallbackReason"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:62",
+      "expression": "\"DX12 peripheral compression: \" + std::to_string(nr.spatialLayout.ordinaryW) + \"x\" +\n                            std::to_string(nr.spatialLayout.ordinaryH) + \" -> \" +\n                            std::to_string(nr.spatialLayout.modelW) + \"x\" + std::to_string(nr.spatialLayout.modelH)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:176",
+      "expression": "std::format(\"Spatial compression {}x{} → {}x{} ({:.1f}% pixels)\", spatial.ordinaryW,\n                                              spatial.ordinaryH, spatial.modelW, spatial.modelH,\n                                              100.0 * double(spatial.modelW) * spatial.modelH /\n                                                  (double(spatial.ordinaryW) * spatial.ordinaryH))"
     }
   ],
   "note": "Vendor/runtime error payloads and unrecognized future text intentionally fall back to English; this audit does not claim game-tested coverage."
