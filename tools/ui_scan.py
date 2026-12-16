@@ -4,6 +4,7 @@ from __future__ import annotations
 import fnmatch
 import re
 
+from presr_ui import presr_candidates
 from loclib import (
     Candidate,
     _string_literals_in_region,
@@ -130,7 +131,7 @@ def find_assignment_literal_candidates(text: str, rel: str, rules: dict) -> list
         if not _scoped(rel, spec):
             continue
         for name in spec.get("names", []):
-            pattern = re.compile(r"\b" + re.escape(name) + r"\s*=")
+            pattern = re.compile(r"\b" + re.escape(name) + r"\s*\+?=(?!=)")
             for match in pattern.finditer(masked):
                 eq = masked.find("=", match.start(), match.end() + 1)
                 semi = masked.find(";", eq + 1) if eq >= 0 else -1
@@ -169,6 +170,8 @@ def find_scoped_format_candidates(text: str, rel: str, rules: dict) -> list[Cand
                 source = extract_string_expression(text[a:b].strip())
                 if source is None or should_exclude(source, rules):
                     continue
+                if 'include' in spec and not any(v in source for v in spec['include']):
+                    continue
                 # The masked prefix preserves whitespace and identifiers.
                 start = masked.rfind(name, 0, p)
                 out.append(Candidate(rel, f"nested:{name}", 0, source, start, q + 1,
@@ -183,7 +186,10 @@ def find_ui_candidates(text: str, rel: str, rules: dict) -> list[Candidate]:
     narrowly-scoped data-flow cases used by the newer DLSS-NR UI without
     broadening generic helper names across the rendering codebase.
     """
+    if '"' not in text:
+        return []
     results = list(find_candidates(text, rel, rules))
+    results.extend(presr_candidates(text, rel, rules))
     results.extend(find_scoped_literal_call_candidates(text, rel, rules))
     results.extend(find_return_literal_candidates(text, rel, rules))
     results.extend(find_assignment_literal_candidates(text, rel, rules))

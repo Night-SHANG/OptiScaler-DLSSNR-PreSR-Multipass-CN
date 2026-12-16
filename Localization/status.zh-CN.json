@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "upstream_commit": "6125a75b37f7e2a408e31934f4827e5660429203",
+  "upstream_commit": "aec18be1302b45eff6f9de33b04af5935b50c2f8",
   "entries": [
     {
       "source": "Off",
@@ -2381,6 +2381,1788 @@
       "occurrences": [
         "stable v0.8.3 status-source audit"
       ]
+    },
+    {
+      "source": "the NVIDIA NGX driver reused a feature for independent NR passes",
+      "text": "NVIDIA NGX 驱动对独立的 NR 遍次复用了同一功能实例",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:255"
+      ],
+      "source_hash": "9f6759a27c1b39014007c92724770458b63f1c8ca22e4464446c8972192c8720"
+    },
+    {
+      "source": "the Vulkan device could not retire independently sized passes",
+      "text": "Vulkan 设备无法释放尺寸各异的遍次资源",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:584"
+      ],
+      "source_hash": "addb924a1cd675f37a4213af4f82a5bf845fb1320615ec92aba3cdb7f9ad5da3"
+    },
+    {
+      "source": "could not allocate Vulkan model guide images",
+      "text": "无法分配 Vulkan 模型引导图像",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:860"
+      ],
+      "source_hash": "e80d9430d8f15acb3b7143b65e3842c36b2a1bb4b40070d9a59f65a8d7d91eec"
+    },
+    {
+      "source": "The Vulkan device could not retire the previous pass chain.",
+      "text": "Vulkan 设备无法释放上一组遍次的资源。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:88"
+      ],
+      "source_hash": "3b96d0861e015b303118bab6e5cd0987f9276e0cba7efbc17b1c003c32484a11"
+    },
+    {
+      "source": "Could not allocate the independent pass composition images.",
+      "text": "无法分配独立遍次的合成图像。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:100"
+      ],
+      "source_hash": "df62836996df31ceeef783799c920a2729f2d06bcbf3bf76e6d2098f11821d25"
+    },
+    {
+      "source": "The independent pass halo dispatch failed.",
+      "text": "独立遍次的光晕处理调度失败。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:330"
+      ],
+      "source_hash": "de56d51c5119e01709589abad9dbc69b05cd2c755e02262f4f1148a5fa3e7a95"
+    },
+    {
+      "source": "The independent pass composition dispatch failed.",
+      "text": "独立遍次的合成调度失败。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:350"
+      ],
+      "source_hash": "fa401aaf46a47f84aa7465b13289907e58e9a24310e6e7d24dd8e18a0b638ae8"
+    },
+    {
+      "source": "Enable NR before Vulkan device creation. The native host needs binary import, 64-bit image handles and buffer device addresses.",
+      "text": "请在创建 Vulkan 设备前启用 NR。原生模式需要二进制导入、64 位图像句柄和缓冲区设备地址。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk_Model.cpp:93"
+      ],
+      "source_hash": "8b81d89d169cb550393e71062dbe5bccd3cf48a0869317112856a3b4877a059e"
+    },
+    {
+      "source": "Enable NR before Vulkan device creation. FP8 pass-in-one models need binary import and buffer device addresses.",
+      "text": "请在创建 Vulkan 设备前启用 NR。FP8 合一模型需要二进制导入和缓冲区设备地址。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk_Model.cpp:118"
+      ],
+      "source_hash": "f161e7717a8178e8cf9a0065aa40dc398095c505d6d88e217be760f11b33c2a8"
+    },
+    {
+      "source": "This NR model is not available in this build.",
+      "text": "此版本不提供该 NR 模型。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFeature_Vk_Model.cpp:126"
+      ],
+      "source_hash": "7a4b945d58fdab5aa3a4ef6a39192077f04c0061c5f1ec5e1db76159e2752ce9"
+    },
+    {
+      "source": "Native Vulkan finished-picture NR runs at presentation; under \"Where NR runs\" choose \"On the finished picture\".",
+      "text": "原生 Vulkan 的最终画面 NR 在呈现时运行。请在“NR 运行位置”下选择“在最终画面上”。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNrFinished_Vk.cpp:222"
+      ],
+      "source_hash": "90d51ab640c6fb056b984cc7d9043adc92a1ff8728271ac57bc72867807521eb"
+    },
+    {
+      "source": "the runtime started Model A twice in one evaluation",
+      "text": "运行库在同一次求值中启动了两次模型 A",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:254"
+      ],
+      "source_hash": "ce6f95d574c63ce0da5981b76dbf55df2b3f2e05f80233526f4dc5b66192793a"
+    },
+    {
+      "source": "the runtime recorded no Model A network for this pass",
+      "text": "运行库没有为本遍记录模型 A 网络",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrFp8_Vk.cpp:526"
+      ],
+      "source_hash": "6315a78c7f7f6fd071fd66a86ff351caa9b1a036e1d1a21b1a86d9d8325a7097"
+    },
+    {
+      "source": "no Vulkan device-local memory type",
+      "text": "找不到 Vulkan 设备本地内存类型",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:81"
+      ],
+      "source_hash": "3de9ab4f83e836a4a382fdd9900a53b607ddfa4e29bcc71b466a838dbf36c13b"
+    },
+    {
+      "source": "Vulkan buffer device address is unavailable",
+      "text": "无法使用 Vulkan 缓冲区设备地址",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:88",
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:154"
+      ],
+      "source_hash": "1a5bd3f55c5a1c0c2c2e599757f690d51361ad04545a69c51f712d6017624e84"
+    },
+    {
+      "source": "no Vulkan host-visible staging memory type",
+      "text": "找不到主机可见的 Vulkan 暂存内存类型",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:106"
+      ],
+      "source_hash": "e3bd2fd03b77d22b72dd9d9a55c283f753c71993ead9bad76a7553bebce03274"
+    },
+    {
+      "source": "NVFP4 requires an RTX 50 series GPU",
+      "text": "NVFP4 需要 RTX 50 系显卡",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:354"
+      ],
+      "source_hash": "b05cca7103f8ab5ee5d9bbffdce21fbe2049038f24d61490ba49845935f14f0c"
+    },
+    {
+      "source": "FP8 requires an RTX 30, 40 or 50 series GPU",
+      "text": "FP8 需要 RTX 30、40 或 50 系显卡",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:354"
+      ],
+      "source_hash": "d9ad36332877bba9d28f396492ebff0690d8d1c654587f928f14da625bd7602f"
+    },
+    {
+      "source": "INT8 requires an RTX 30, 40 or 50 series GPU",
+      "text": "INT8 需要 RTX 30、40 或 50 系显卡",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:354"
+      ],
+      "source_hash": "00a3b3c6d37f4fffd7a3698ea2f14f48a570efb3b850ccd6752e41cd7d1219f7"
+    },
+    {
+      "source": "incomplete Vulkan model plan",
+      "text": "Vulkan 模型执行计划不完整",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:390"
+      ],
+      "source_hash": "0b60ae64d80f0ca6609a57906b71f55ae16750331f9d136a02a8d8bad7b216a8"
+    },
+    {
+      "source": "missing or duplicate model launch",
+      "text": "模型启动缺失或重复",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:413"
+      ],
+      "source_hash": "27a4cf520808096901c358b3bcb3eb0ba6e77e077f7d3a76bff59c7812fe7578"
+    },
+    {
+      "source": "could not allocate Vulkan model image",
+      "text": "无法分配 Vulkan 模型图像",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:478"
+      ],
+      "source_hash": "56ce48777f35ef2b89a146ddf24449c87a463a33748fe4c2880c9d8e34f3ab83"
+    },
+    {
+      "source": "unsupported Vulkan NR model or frame dimensions",
+      "text": "不支持此 Vulkan NR 模型或画面尺寸",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:518"
+      ],
+      "source_hash": "f3c84e6548995e63e8be283796aac14a52b8d09d12e4394593d25382a62b0cd9"
+    },
+    {
+      "source": "the Vulkan NVFP4 layers did not complete the selected model",
+      "text": "Vulkan NVFP4 各层未完成所选模型的计算",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:607"
+      ],
+      "source_hash": "40b67d84fbda5bc7427934eae4051ccbc2ca1874a7def1c36e2220ef3fa4618a"
+    },
+    {
+      "source": "released the 4-bit kernels, the FP8 records, weights and buffers of a device",
+      "text": "已释放该设备的 4 位内核、FP8 记录、权重和缓冲区",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:459"
+      ],
+      "source_hash": "4616d81dfcfd7b8328c32858a7aac7b921ef26f66492e6999835e037b91c7a02"
+    },
+    {
+      "source": "Waiting for a borrowing frame",
+      "text": "正在等待可复用的帧",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:437",
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1410"
+      ],
+      "source_hash": "eb3895d8773fd67c63755f3a39e089e2d3fdbcb9c542c79f90bbcb4fc14cfce2"
+    },
+    {
+      "source": "Off: checking runtime",
+      "text": "已关闭：正在检查运行库",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1301"
+      ],
+      "source_hash": "986b0fe20d764ebf9ba73662076916a8390e8e06c67932bbaa35a5a098fc3af0"
+    },
+    {
+      "source": "Off: runtime not audited",
+      "text": "已关闭：运行库尚未通过检查",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1303"
+      ],
+      "source_hash": "133bbe16a82ce06e6bd91717d7d70496b849c39fcfa72167a0c721d21197c593"
+    },
+    {
+      "source": "not with peripheral compression or pass borrowing",
+      "text": "不支持与外围压缩或跨遍借用同时使用",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:1039"
+      ],
+      "source_hash": "8924c93fe91a5911c80430f164d56c92e5b2fa6d9594b03612d75e1c41d5d61f"
+    },
+    {
+      "source": "the picture's own passes did not run",
+      "text": "画面本身的处理遍次未执行",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:1041"
+      ],
+      "source_hash": "9d4e8467a9331bfc35104f887fdb301119b91b57be689644558b10990402cf45"
+    },
+    {
+      "source": "its texture could not be allocated",
+      "text": "无法分配对应纹理",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:1047"
+      ],
+      "source_hash": "4a3eda1ddaec6c97593ae5d5342c088cbe7b8352b73b7d28a04fe863ada1ab09"
+    },
+    {
+      "source": "the other model could not be set up or run (Retry tries again)",
+      "text": "无法初始化或运行另一模型（点击“重试”再次尝试）",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:1063"
+      ],
+      "source_hash": "b3957abfd56febdd255f3989077ecca362f69349ed1151e8f1d2f7d9af142f97"
+    },
+    {
+      "source": "the other model is being set up",
+      "text": "正在初始化另一模型",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:1065"
+      ],
+      "source_hash": "13ae54307d5e8191aefa4c9d94098cc34e08219d5485a55f770b1da185b31747"
+    },
+    {
+      "source": "the other model did not run",
+      "text": "另一模型未运行",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:1067"
+      ],
+      "source_hash": "b7c32c881e97de112e45bcd69870c1136e3e184b6c24cf076178c0c5d9e1f846"
+    },
+    {
+      "source": "not with supersampling or DLSS enlargement",
+      "text": "不支持与超级采样或 DLSS 放大同时使用",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:1295"
+      ],
+      "source_hash": "080a2d0fe128851f9640ddbfa8021d8d41b31b6adac6ea530b6f8cce054a59ab"
+    },
+    {
+      "source": "not with this debug view, supersampling or DLSS enlargement",
+      "text": "不支持与此调试视图、超级采样或 DLSS 放大同时使用",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:1308"
+      ],
+      "source_hash": "09e45bb1d16ec0cc18e44edfd60c09096c027f16513275dd57287f61e0136da9"
+    },
+    {
+      "source": "its picture could not be made",
+      "text": "无法生成对应画面",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:1320"
+      ],
+      "source_hash": "279c3142e80ee552dc91a937026d4a415884555b1037296cdc8bbdf2dc12bf7f"
+    },
+    {
+      "source": "Neural Rendering is switched off.",
+      "text": "神经渲染已关闭。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:182"
+      ],
+      "source_hash": "752567f9022644f78126d52edfbbd0d02507cbec8e23279f7daad510fb5ff4c6"
+    },
+    {
+      "source": "Calibrating: measuring the current slider values...",
+      "text": "正在校准：测量当前滑块设置…",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:246"
+      ],
+      "source_hash": "796a8006d7e30b5c673db41bbf5ff6a131576c8cc1637e011ad3775f7ac13317"
+    },
+    {
+      "source": "Calibrating: reading the skin mask of the held frame...",
+      "text": "正在校准：读取定格画面中的皮肤遮罩…",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:257"
+      ],
+      "source_hash": "eb2afb3b8772b62aee425278cdcf1391648221f2f060c58b56935728b355d88e"
+    },
+    {
+      "source": "NR's picture has another size with the preset to match than with the current settings (do both run NR at the same place and size?).",
+      "text": "目标预设与当前设置的 NR 画面尺寸不同。请检查两者的 NR 处理位置和分辨率是否相同。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:303"
+      ],
+      "source_hash": "e27497bf07302f77266a11fd10cc3227a64a6ab7378bac9bdc34674c208457c8"
+    },
+    {
+      "source": "Calibration cancelled: nothing was changed.",
+      "text": "校准已取消，未进行任何更改。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:412"
+      ],
+      "source_hash": "ee4df6228e1fd50afa67f8244ce15cc913e938b4b52186c42937cf76d393cf53"
+    },
+    {
+      "source": "Calibration cancelled: the settings are as they were.",
+      "text": "校准已取消，设置已还原。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:414"
+      ],
+      "source_hash": "1883c80f11821c91467769ac6f85770d8f222958f4f3f58f676f9325e01b84e3"
+    },
+    {
+      "source": "Neural Rendering was switched off.",
+      "text": "神经渲染已被关闭。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:424"
+      ],
+      "source_hash": "9a210f5a52ced83ace5c46a0d6d5c216ca858ca736cd3862e23846991842ab66"
+    },
+    {
+      "source": "NR's picture could not be read (NR is not running, or this placement has no readable picture).",
+      "text": "无法读取 NR 画面。NR 未运行，或当前处理位置无法读取画面。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:426"
+      ],
+      "source_hash": "74a18b7e590df173b6e1fbdb02773ef0fcbec1128feb2a8f36aa73432543c9f2"
+    },
+    {
+      "source": "NR's picture has a format the calibrator cannot read.",
+      "text": "校准工具不支持该 NR 画面格式。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:434"
+      ],
+      "source_hash": "0ba1fdc47daa88012a5e96282831fbba284361e68c0894497f3cceb1877a97dd"
+    },
+    {
+      "source": "The skin mask could not be read at this NR placement, so the skin and environment sliders were left as they were.",
+      "text": "当前 NR 处理位置无法读取皮肤遮罩，已保留皮肤和环境滑块的原值。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:288"
+      ],
+      "source_hash": "9eb7c99df94d99bad0fcf5d8008a1c8f943d3d7acbd616a98ec0c42767ae9881"
+    },
+    {
+      "source": "Type a name for the preset.",
+      "text": "请输入预设名称。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:231"
+      ],
+      "source_hash": "eefc022df627e3fa9164483e6e79f8b953865efe424e5b6ebfb36fb8a2d04322"
+    },
+    {
+      "source": "A preset name can have 64 characters at most.",
+      "text": "预设名称最多可包含 64 个字符。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:233"
+      ],
+      "source_hash": "d978ca341aa02f3f44cc9f56c15a465e494227815fe0e18fc7d40aacf815c4df"
+    },
+    {
+      "source": "A preset name cannot contain \\ / : * ? \" < > |",
+      "text": "预设名称不能包含 \\ / : * ? \" < > |",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:236"
+      ],
+      "source_hash": "5205d79c6685f056923147f0bccf30d0c19338c8186f0074cd30d2973e35210a"
+    },
+    {
+      "source": "Windows reserves that name; choose another.",
+      "text": "这是 Windows 保留名称，请改用其他名称。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:240"
+      ],
+      "source_hash": "b29094eea97ef8b87588819e063a9a34864765650fdabd8f594c19adbb9d104b"
+    },
+    {
+      "source": "Off: snapshot copy failed",
+      "text": "已关闭：复制快照失败",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:629"
+      ],
+      "source_hash": "2c2bec29034b14b7f74a484d89709601853daa3a185e74fc174f235b59feae48"
+    },
+    {
+      "source": "out of memory",
+      "text": "内存不足",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:835"
+      ],
+      "source_hash": "01f1662530956ecbc7c200403839d8c75f0dfd4a35e04c784cbe7a78aee59a6e"
+    },
+    {
+      "source": "snapshot copy failed",
+      "text": "复制快照失败",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:903"
+      ],
+      "source_hash": "e95263e15927ee7ba7695faabd7ed834f1c766f2d2306d0d4cf88b79d6b82319"
+    },
+    {
+      "source": "a later launch uses a skipped counter",
+      "text": "后续启动使用了跳过的计数器",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:908"
+      ],
+      "source_hash": "da908eb83a3c9c28c769dd4537fe9949c7c4d13bbf46613cdd4d1fe352ec8c89"
+    },
+    {
+      "source": "Off: hook not installed",
+      "text": "已关闭：未安装挂钩",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1227"
+      ],
+      "source_hash": "fc01676addc996b5cc550a3b4a3a5635dd90d35a4f991f65b68fdfceab3ce08a"
+    },
+    {
+      "source": "Off: too many passes",
+      "text": "已关闭：处理遍数过多",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1229"
+      ],
+      "source_hash": "5c9d7a866793d9149d03e7fdc962841e4a1c399c9d06ec8a8e451febba87ad4a"
+    },
+    {
+      "source": "Off: invalid pass plan",
+      "text": "已关闭：遍次计划无效",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1234"
+      ],
+      "source_hash": "806a0071b90896a3b6e19793bb7e22b4d40a7c708f3a882fd5199a1edd8e6175"
+    },
+    {
+      "source": "Off: copy shader unavailable",
+      "text": "已关闭：复制着色器不可用",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1252"
+      ],
+      "source_hash": "a2df1786782d44cc09877268e478c26a2da02a55333c74391774531dd4f9f9f4"
+    },
+    {
+      "source": "Off: evaluations out of order",
+      "text": "已关闭：执行顺序有误",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1276"
+      ],
+      "source_hash": "9d60641039d97dee9d209b19d516883718ef31608b3b774dcdb0f29241afdf84"
+    },
+    {
+      "source": "Off: no NR kernel launches seen on this command list",
+      "text": "已关闭：此命令列表中未发现 NR 内核启动",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1334"
+      ],
+      "source_hash": "3d8a90011281bb48e17c7f53aaf770dbee01ccef48eeb7121b72882db248c061"
+    },
+    {
+      "source": "Off: unrecognised NR kernel sequence",
+      "text": "已关闭：无法识别 NR 内核序列",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1353"
+      ],
+      "source_hash": "78aa5d589c0f4ab9c09e07ca321119fd0b7bf829a17785dd40258732bcd4deb7"
+    },
+    {
+      "source": "The preset could not be written to {}.",
+      "text": "无法将预设写入 {}。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:265"
+      ],
+      "source_hash": "4c9ee9b3e1476b223436e11a3d4816235808da5f9d660b85861102f4f2323043"
+    },
+    {
+      "source": "There is no preset named \"{}\".",
+      "text": "找不到名为“{}”的预设。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:274"
+      ],
+      "source_hash": "47aaf68a7be1ce9afd33ea9fb88af033291d82f79e12fc5762945fb5e86ab011"
+    },
+    {
+      "source": "The preset \"{}\" could not be read.",
+      "text": "无法读取预设“{}”。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:278"
+      ],
+      "source_hash": "8d2b763e5fe827eefd6c31f1579c9ed11c6eec49cf855b7bea7da8d2c44a0ff3"
+    },
+    {
+      "source": "The file of preset \"{}\" holds no settings.",
+      "text": "预设“{}”的文件中没有任何设置。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:286"
+      ],
+      "source_hash": "ecc2d0946b7fb993086ac85d2c28a887ca3eb357084cefd6432e3128ec718060"
+    },
+    {
+      "source": "A preset named \"{}\" exists already.",
+      "text": "预设“{}”已存在。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:307"
+      ],
+      "source_hash": "8e0f042ba90a8ceadc9f14cdeee8835dee8a0cbdcc9192a77c7fa89fc1d946b9"
+    },
+    {
+      "source": "The preset could not be renamed: {}",
+      "text": "无法重命名预设：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:310"
+      ],
+      "source_hash": "8f91c0c53103448c8b0691650f7374489002012592c04c7898521508e3c78c42"
+    },
+    {
+      "source": "The preset \"{}\" could not be deleted.",
+      "text": "无法删除预设“{}”。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Presets.cpp:319"
+      ],
+      "source_hash": "d2b4d53af8318ed328c47f19d10c000a56eb41d6d12c0117b26f8df7ce944863"
+    },
+    {
+      "source": "Calibration did not start: {}",
+      "text": "未启动校准：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:180"
+      ],
+      "source_hash": "36cc640b92eb17d31ebfb9dfdcd512575e38e2dc73cffdf7fd757f4157147e6a"
+    },
+    {
+      "source": "pass {} is not active. Choose an active pass in the pass tabs.",
+      "text": "第 {} 遍未启用。请在遍次选项卡中选择已启用的遍次。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:185"
+      ],
+      "source_hash": "2afe59181a9be7656f85ed16e662064e81b999597f2345b517ac46d12ad56551"
+    },
+    {
+      "source": "pass {} re-applies the previous change and runs no model.",
+      "text": "第 {} 遍仅重复应用之前的改动，不运行模型。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:187"
+      ],
+      "source_hash": "40fe733cbb30e031f4533957186c9ec9d8a4e18b72e914799fd20ef44a9cbe3b"
+    },
+    {
+      "source": "Calibrating: rendering the preset to match \"{}\" on the held frame...",
+      "text": "正在校准：在定格画面上渲染目标预设“{}”…",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:224"
+      ],
+      "source_hash": "a4d18111ea7c4fa729ef6f8827817bb8e8de41a41971c8a4e7c71fa4081e633a"
+    },
+    {
+      "source": "Calibration stopped: {} The settings are as they were.",
+      "text": "校准已停止：{} 设置已还原。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:272"
+      ],
+      "source_hash": "54e4ae372ed604aa077a952313b761613dc76a8e7def7dfe56251f81fbe14f5b"
+    },
+    {
+      "source": "Skin is {} % of the held frame, too little (or too much) to set the skin and environment sliders: they were left as they were. Hold a frame with a face in view.",
+      "text": "皮肤仅占定格画面的 {}%，比例过低或过高，无法校准皮肤和环境滑块，已保留原值。请将画面定格在能看到人脸的位置。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:291"
+      ],
+      "source_hash": "6531911b0f9cd3cb092f02f8ff9d410fc1622d2033b6e0264c0e33f322d30f0b"
+    },
+    {
+      "source": "Calibrating pass {}: {} measurements, likeness {} (started at {}).",
+      "text": "正在校准第 {} 遍：已测量 {} 次，相似度 {}（初始值 {}）。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:327"
+      ],
+      "source_hash": "47a45394b49723b791c2bc006a78945e720751273d9673a6aa2d06b44c6746ea"
+    },
+    {
+      "source": "Calibrated pass {} to \"{}\" with {} measurements.",
+      "text": "已将第 {} 遍校准为“{}”，共测量 {} 次。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:334"
+      ],
+      "source_hash": "ccb0ce893bd570e013150fd70798e49b9fac9c14e92a97b802fdb9cd3c3df0e4"
+    },
+    {
+      "source": " Likeness of the environment: {} before, {} after. Of the skin ({} % of the frame): {} before, {} after.",
+      "text": " 环境相似度：校准前 {}，校准后 {}。皮肤（占画面 {}%）相似度：校准前 {}，校准后 {}。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:340"
+      ],
+      "source_hash": "fe41cb8b449e689bca4d5394614f56a17660849337471aacff38a26c00091e26"
+    },
+    {
+      "source": " Likeness: {} before, {} after.",
+      "text": " 相似度：校准前 {}，校准后 {}。",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:346"
+      ],
+      "source_hash": "ab3a7c0c64ff65a57c4a0f032208260c72231aa951c885b904cb3c8a66ea25c7"
+    },
+    {
+      "source": " (Two pictures of the preset to match: {}.)",
+      "text": " （目标预设的两帧相似度：{}。）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:349"
+      ],
+      "source_hash": "815ce5b18bde5b0c90d793f12ac6dee5ab82aa37425c28cea7aa88215f571743"
+    },
+    {
+      "source": " \"Separate skin / environment controls\" was switched on.",
+      "text": " 已启用“单独控制皮肤与环境”。",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:363"
+      ],
+      "source_hash": "e716b9634d8ab563e1b6ba4dd9b54ee3bf6cfd9d7df3049bb9aed65e21df2d6f"
+    },
+    {
+      "source": "Intensity",
+      "text": "强度",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrCalibrate.h:38"
+      ],
+      "source_hash": "a6d01dcff3bfd333edf90a50daac2104cefab98b85bdbba67c8209ab75eb6447"
+    },
+    {
+      "source": "Local structure",
+      "text": "局部结构",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrCalibrate.h:38"
+      ],
+      "source_hash": "7a0e4aa521018f8f3f03e4db7d00cd2744a982bc7d14a9e1821c8412b634b01a"
+    },
+    {
+      "source": "Local tone",
+      "text": "局部色调",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrCalibrate.h:38"
+      ],
+      "source_hash": "19f12062bf09a376325d8cba6debc53f0c6746b50d287821b3609235a2cd561c"
+    },
+    {
+      "source": "Detail strength",
+      "text": "细节强度",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrCalibrate.h:39"
+      ],
+      "source_hash": "5d1358b8500ff7f52c798c09ad77e3f488b1d1a2b52280bdea6360f0590eb2a3"
+    },
+    {
+      "source": "Colour strength",
+      "text": "色彩强度",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrCalibrate.h:39"
+      ],
+      "source_hash": "d9bf921b2ee52ff5ed71ced2f9c894ffe315395686a179f8bdaade73f73dfc3e"
+    },
+    {
+      "source": "Skin detail",
+      "text": "皮肤细节",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrCalibrate.h:39"
+      ],
+      "source_hash": "5cbd9ac5ce0f695ef30e0c3e350339705f111faaac4072c185c3068bf78dcf05"
+    },
+    {
+      "source": "Skin colour",
+      "text": "皮肤色彩",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrCalibrate.h:40"
+      ],
+      "source_hash": "569ec800ed70fabfa2bcfacff382bfb47a400ab509a94162bfb309f0af932322"
+    },
+    {
+      "source": "Environment detail",
+      "text": "环境细节",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrCalibrate.h:40"
+      ],
+      "source_hash": "6846a0fd85cfe24f931699f9dc312e0f8bd000361c964b39a3dc7a0e6a8d435d"
+    },
+    {
+      "source": "Environment colour",
+      "text": "环境色彩",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrCalibrate.h:40"
+      ],
+      "source_hash": "46b27ce2cb731f4a4b2cfc2733c1664a400c0a8b7e146436a7c933d991db8ac4"
+    },
+    {
+      "source": "Highlight guard",
+      "text": "高光保护",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrCalibrate.h:41"
+      ],
+      "source_hash": "1ed0a7bc53a1b026738974b61f7da0d11a51f86a7839039b280dd9485399fe9a"
+    },
+    {
+      "source": "Off: unexpected {} handoff layout",
+      "text": "已关闭：{} 的交接布局不符合预期",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:624"
+      ],
+      "source_hash": "4497e11b953c0482e67b11e8d05f430c63792147b64149cbd9fab6781ff155ee"
+    },
+    {
+      "source": "Off: {} consumer does not read the producer",
+      "text": "已关闭：{} 的接收端没有读取输出",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:653"
+      ],
+      "source_hash": "694d7fd1616c4d9b5bd55b8c7e0202a615e7cb898166291519d28c69cbe748c3"
+    },
+    {
+      "source": "Off: no snapshot of {}",
+      "text": "已关闭：没有 {} 的快照",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:679"
+      ],
+      "source_hash": "4933aaba3e441d1596b11fb20457bfbff0b121d74fbd871f1d8d7a6cb5053a3e"
+    },
+    {
+      "source": "Off: pass sizes differ",
+      "text": "已关闭：各遍尺寸不同",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:681"
+      ],
+      "source_hash": "8a5d3a48fd9e0b3407c85b8c7d22a1193c78979ffbd31e5f34740a7becf8ad71"
+    },
+    {
+      "source": "Off: unexpected counter arena",
+      "text": "已关闭：计数器区域不符合预期",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:689"
+      ],
+      "source_hash": "27023f3d8405e0a2d27c4844f63413735790dd039726c12bd79afef0859d7a95"
+    },
+    {
+      "source": "producer output is not the consumer input",
+      "text": "输出与接收端的输入不一致",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:715"
+      ],
+      "source_hash": "9d7cd6de6472bf27caa77b295c1e12fad920886213165982790b76142167dfcc"
+    },
+    {
+      "source": "producer extent differs",
+      "text": "输出范围不同",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:717"
+      ],
+      "source_hash": "3f71146108e824296c3512b9006c2477157b47d24f9fbd78a41906a7a64ced1e"
+    },
+    {
+      "source": "handoff region holds a live pointer",
+      "text": "交接区域中仍有使用中的指针",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:723"
+      ],
+      "source_hash": "7fc1620e79d2a45d27ca9538dfefff7b6898b153fb37863a4ab29b8f20bc4edb"
+    },
+    {
+      "source": "consumer uses a skipped counter",
+      "text": "接收端使用了跳过的计数器",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:725"
+      ],
+      "source_hash": "5fc8a81f9434af84df3ca82961a69bb6efb36f20146f37f587d2317754680156"
+    },
+    {
+      "source": "consumer waits on an earlier counter",
+      "text": "接收端正在等待之前的计数器",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:727"
+      ],
+      "source_hash": "29a87ad455be5da6345ab55688b567f0925616f47a9b3df11c021e27c95882b1"
+    },
+    {
+      "source": "a counter is shared across the cut",
+      "text": "分界两侧共用同一个计数器",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:731"
+      ],
+      "source_hash": "cadf298afb0fb98dc81e55df78dde8ced98ee395970080aed621be17834a808d"
+    },
+    {
+      "source": "launch call with {} kernels",
+      "text": "一次启动调用包含 {} 个内核",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:744"
+      ],
+      "source_hash": "1cdbfd1992d0d446ef00462a1bd61113476386ebc6e008e661034c955e4b1786"
+    },
+    {
+      "source": "launch without parameters",
+      "text": "启动时没有参数",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:744"
+      ],
+      "source_hash": "254f0e99c6af908b6daaa36539f6376c6cab3a15d4cdab82b2e37f9cc006a6fc"
+    },
+    {
+      "source": "kernel '{}' is not in the borrow tables",
+      "text": "借用表中没有内核“{}”",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:766"
+      ],
+      "source_hash": "4d5ec234909403d5aa1fc486e1204e9eb70d00f3fc92f0206db8bd0417a47436"
+    },
+    {
+      "source": "kernel '{}' was launched after it was destroyed",
+      "text": "内核“{}”在销毁后又被启动",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:769"
+      ],
+      "source_hash": "7b3ceca41f5fd15a9ea847ae98ba97f3d87c59d45f7a594274f20b4eb3ad45cb"
+    },
+    {
+      "source": "NR kernels were not observed being created (restart the NR feature)",
+      "text": "未检测到 NR 内核创建（请重启 NR 功能）",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:773"
+      ],
+      "source_hash": "456099ce6ddee6edbcae443c2e4c4ce1e84f810fc1096b5eae607accce23935a"
+    },
+    {
+      "source": "launch sequence differs",
+      "text": "启动序列不同",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:801"
+      ],
+      "source_hash": "6470597bb74e17533449f0c718304398f29539568e7498bf260fdb2a1ef913ca"
+    },
+    {
+      "source": "pass sizes differ",
+      "text": "各遍尺寸不同",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:803"
+      ],
+      "source_hash": "0936823fcfdb7ae44bdf002cb5c53c1b8e0308a054a0dd22af26af973539c192"
+    },
+    {
+      "source": "unrecognised NR kernel sequence",
+      "text": "无法识别 NR 内核序列",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:806"
+      ],
+      "source_hash": "cf19d9c2d2b2f661e3f01d2df1ebac0588cbd39d5efbb79c43f0cd71fee7b53b"
+    },
+    {
+      "source": "Off: {}",
+      "text": "已关闭：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:864"
+      ],
+      "source_hash": "a4aa86b4b52da1038ab490684cf5616e23e29dc1304e9d0ad3905f6dc79f11ed"
+    },
+    {
+      "source": "internal error",
+      "text": "内部错误",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:925"
+      ],
+      "source_hash": "5ca568fafc628943b6d6b07a9a4ea96bf960850f1f3fbec820b4307a636a26d7"
+    },
+    {
+      "source": "Off: first pass not recognised",
+      "text": "已关闭：无法识别第一遍",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1294"
+      ],
+      "source_hash": "34224ef5d937ab6398d00e3555e9b2bb0b2d1ecf7d30bd301113b00c8a7c5d5c"
+    },
+    {
+      "source": "Off: {} not supported for {}",
+      "text": "已关闭：{} 不适用于 {}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1296"
+      ],
+      "source_hash": "6fddbe6ecd4e0913dc59d82f3baaf2e956a27905031ed889e6f628f5f2628773"
+    },
+    {
+      "source": "the evaluation ended after {} launches",
+      "text": "执行在 {} 次启动后结束",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1336"
+      ],
+      "source_hash": "ac47e453992aba2356a00310c80a98b193fce56d11c52affb7035a16d740db39"
+    },
+    {
+      "source": "Off after failure: {}",
+      "text": "失败后已关闭：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1376"
+      ],
+      "source_hash": "7ff0c445a96ba4e9a0fa311fad9a841ced1c893d1b6dfe2dff2d7a793f4871d4"
+    },
+    {
+      "source": "Borrowing: {}",
+      "text": "正在借用：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrPassBorrow.cpp:1383"
+      ],
+      "source_hash": "6e93980b4bbfcb7b0633b967346e195ce15d333fa1d2fee9fd5e3b5ffb90693f"
+    },
+    {
+      "source": "INT8 model: {}",
+      "text": "INT8 模型：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:96"
+      ],
+      "source_hash": "e6b111e60a6b108f7905c9f7226421bf73a83318603c4519667dce4d29525a79"
+    },
+    {
+      "source": "FP8 model: {}",
+      "text": "FP8 模型：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:96"
+      ],
+      "source_hash": "758ef16dd799adeb0a2df6b2a48b7a9ce1cc965cfcdde2db5ec5ec5099bc0f70"
+    },
+    {
+      "source": "NVFP4 model: {}",
+      "text": "NVFP4 模型：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:96"
+      ],
+      "source_hash": "15af2b17a255b60874ff3fd2175ca356a2f44d85225187ee2ac8926257811aa3"
+    },
+    {
+      "source": "FAILED to load, so a pass that asks for a 4-bit model is not applied: {}",
+      "text": "加载失败，使用 4 位模型的遍次未应用：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:247"
+      ],
+      "source_hash": "9a6ee0520028324b40aa7012f52a1e971024b596f27684ca4bf01acaa8502e85"
+    },
+    {
+      "source": "FP8 model unavailable: {}",
+      "text": "FP8 模型不可用：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:257"
+      ],
+      "source_hash": "d07becd7cc27e089d6e98311cfef12169b6f2054d48ce552bc43f4d3bff33318"
+    },
+    {
+      "source": "model {} was removed from this build; choose another NR model",
+      "text": "此版本已移除模型 {}，请选择其他 NR 模型",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:306"
+      ],
+      "source_hash": "9b1dbd9a795aeab946cfc5487d9651ff55b5984e92c72e3a42c5b59606c061bb"
+    },
+    {
+      "source": "a weight file of this model is missing or incomplete (OptiScaler/nvfp4/{})",
+      "text": "此模型的权重文件缺失或不完整（OptiScaler/nvfp4/{}）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:315"
+      ],
+      "source_hash": "8fa4cbd1ea1f859b8a2ba5c63bd9edc5d071374458522888c5d5f3a5e81c411d"
+    },
+    {
+      "source": "the FP8 model's pass was not run",
+      "text": "未执行 FP8 模型所在遍次",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:340"
+      ],
+      "source_hash": "21405b27b9d056b7bb6e195c366ae5c533715f89707a8e82575f866efd7c17c1"
+    },
+    {
+      "source": "the INT8 model's pass was not run",
+      "text": "未执行 INT8 模型所在遍次",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:340"
+      ],
+      "source_hash": "f1a480090bd95ceee44b4da632a162c152e137c3826e34047854452f4543384b"
+    },
+    {
+      "source": "the FP8 models were not loaded",
+      "text": "未加载 FP8 模型",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:346"
+      ],
+      "source_hash": "3cc5c1a335ff6e97ee40279f00dffa32a62d0fd63cd11422b92074c039e0b47d"
+    },
+    {
+      "source": "the FP8 model did not see this pass's evaluation ({})",
+      "text": "FP8 模型未收到这一遍的执行请求（{}）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:354"
+      ],
+      "source_hash": "e790fe07b292cbcd8e8cbaf569b723cc7019615de32e00319ea1dd5552ff400a"
+    },
+    {
+      "source": "the 4-bit kernels were not loaded",
+      "text": "未加载 4 位内核",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:357"
+      ],
+      "source_hash": "aea603d290730a4e322fbc51757ea3ca0c5dc8946319b34fbf9a23e39b23b2ff"
+    },
+    {
+      "source": "the NVFP4 host did not record this pass",
+      "text": "NVFP4 宿主未记录这一遍",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:365"
+      ],
+      "source_hash": "f0128943a9d41d41d1a2ef837584db494a6c149bb6fd2f8622d3020d0705a4da"
+    },
+    {
+      "source": "fused blocks: {}",
+      "text": "融合块：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:370"
+      ],
+      "source_hash": "c35705f7ab32af79cf9094c3172890f70f718aaf9323301fcda5f1e0e7191413"
+    },
+    {
+      "source": "split blocks and transformer: {}",
+      "text": "分块和 Transformer：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:372"
+      ],
+      "source_hash": "2ba41751f4bcb9cbedf9bae0b31a25128221c59ee43762aa2ba6bd2bf5e225e0"
+    },
+    {
+      "source": "feed-forward: {}",
+      "text": "前馈：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:374"
+      ],
+      "source_hash": "68f0ac88753424e69d961fc45e774ec37646389341caa83f7f8a047d8a033f21"
+    },
+    {
+      "source": "part of this pass ran with the runtime's own weights (fused blocks: {})",
+      "text": "这一遍有部分使用了运行库自带的权重（融合块：{}）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:378"
+      ],
+      "source_hash": "2496bbaa93d38073e9a8a9dbaff9b84064bfa1cbd9c6aecfa2d6913268c807f5"
+    },
+    {
+      "source": "part of this pass ran without our kernels or weights (split blocks and transformer: {})",
+      "text": "这一遍有部分未使用自带内核或权重（分块和 Transformer：{}）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:380"
+      ],
+      "source_hash": "1eda4a650ea1c2676a913d65318ad88f3f4e9d281d38748fc8cdbc612356798f"
+    },
+    {
+      "source": "part of this pass ran without our kernels or weights (feed-forward: {})",
+      "text": "这一遍有部分未使用自带内核或权重（前馈：{}）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:383"
+      ],
+      "source_hash": "3eb9e9a0451aa83b2e57afa7658856c3f1cf07cee819a41d5ae4db1f5c9407f4"
+    },
+    {
+      "source": "running: this pass is an FP8 model of ours on the own pass host",
+      "text": "运行中：此遍在自带宿主上使用 FP8 模型",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:389"
+      ],
+      "source_hash": "daaba996b8498307006f1b5ac83d98a7084a69c87a81d62c65aedb7bf63fa1ac"
+    },
+    {
+      "source": "running: this pass is an INT8 model of ours on the own pass host",
+      "text": "运行中：此遍在自带宿主上使用 INT8 模型",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:390"
+      ],
+      "source_hash": "341b2b6e105c8ed4dbe5c2227b97bb51bebeca65b9fb5053e37d9be677f6e7c4"
+    },
+    {
+      "source": "running: this pass is an FP8 model of ours (NVIDIA's kernels with our weights) | {}",
+      "text": "运行中：此遍使用自带 FP8 模型（NVIDIA 内核与自带权重） | {}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:391"
+      ],
+      "source_hash": "e55a18b89eec69642335d3e800f0765f0d600f85b89680f01502b6cfa1528806"
+    },
+    {
+      "source": "running: this pass is our 4-bit kernels | {}",
+      "text": "运行中：此遍使用自带 4 位内核 | {}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:392"
+      ],
+      "source_hash": "a2367509cbe84ad03479f37979b465cbaa0308bdec3972ee7492e316065f69e8"
+    },
+    {
+      "source": "FAILED: the pass asked for {} model and it did not run, so the pass is not applied (no fallback to the original model): {}",
+      "text": "失败：此遍请求的 {} 模型未运行，本遍不生效（不会回退到原始模型）：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:403"
+      ],
+      "source_hash": "8358b3f8935aa2f3d58b0bfffe71b6a4565a3f866fa163d688f414b2606f9ce0"
+    },
+    {
+      "source": "FAILED: {}; the pass is not applied (no fallback to the original model)",
+      "text": "失败：{}；本遍不生效（不会回退到原始模型）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:415"
+      ],
+      "source_hash": "d0c7f0f4191df52668a9ea810938d0c1711ae540e2fd7f736772cde2b9d3ac01"
+    },
+    {
+      "source": "running: {} 1:1 -> NR -> NR'd clean image -> game upscaler (jitter 0)",
+      "text": "运行中：{} 1:1 → NR → NR 处理后的干净画面 → 游戏超分器（抖动为 0）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DenoiseFirst.cpp:38"
+      ],
+      "source_hash": "0ab3818756d76f4662434c82c2196ae1db01f7f3a1e48db6c1827ababca52e37"
+    },
+    {
+      "source": "running: {} 1:1 -> NR -> NR'd clean image -> private DLSS SR (jitter 0)",
+      "text": "运行中：{} 1:1 → NR → NR 处理后的干净画面 → 独立 DLSS SR（抖动为 0）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DenoiseFirst.cpp:40"
+      ],
+      "source_hash": "23977a9bbcb13aad316fabf200514bfb297a3fd8d1109c1baaf5df5f3afa3783"
+    },
+    {
+      "source": "running: {} 1:1 -> NR -> edit onto raw render -> game upscaler ({}, {}, jitter shift {})",
+      "text": "运行中：{} 1:1 → NR → 在原始渲染画面上叠加改动 → 游戏超分器（{}、{}，抖动偏移 {}）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DenoiseFirst.cpp:617"
+      ],
+      "source_hash": "84fca45a806e7e8d8435abd8332d12cf0770c175b321395a50df66b447468f8a"
+    },
+    {
+      "source": "Private {}: {}",
+      "text": "独立 {}：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Enlarge.cpp:112"
+      ],
+      "source_hash": "c9ab058858aefc3b424213874bc85fac09d82f3183f4e1ac6addf02c43a4bae4"
+    },
+    {
+      "source": "{} failed (VkResult {})",
+      "text": "{} 失败（VkResult {}）",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:18"
+      ],
+      "source_hash": "108455cf7db6f4283d96b595e033bfaeb4281f38315c5f442915c07c21b320d9"
+    },
+    {
+      "source": "missing Vulkan device function {}; enable NR before launching the game",
+      "text": "缺少 Vulkan 设备函数 {}；请在启动游戏之前启用 NR",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:24"
+      ],
+      "source_hash": "900f18d7f9d2b286c8cde38953452cd4f6bba897c1cbcedbb1186ff18bf58add"
+    },
+    {
+      "source": "missing NVFP4 weights: {}",
+      "text": "缺少 NVFP4 权重：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:382"
+      ],
+      "source_hash": "e84e139ecaf9b3d00e1d4bb3c935fb70b14c23333963d462f46c1cd8ca5561bf"
+    },
+    {
+      "source": "missing record for {}",
+      "text": "未找到 {} 的记录",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:438"
+      ],
+      "source_hash": "8226c06146fe2802c371be870f06984da6a00d6da1fbff50013048b8e7a9d424"
+    },
+    {
+      "source": "incompatible Vulkan kernel manifest for {}",
+      "text": "{} 的 Vulkan 内核清单不兼容",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:451"
+      ],
+      "source_hash": "51647c4bbc36786cc6cc8895fc83cf54aff594ec43e4f6803c67aa1c6cf9ca73"
+    },
+    {
+      "source": "loading {}",
+      "text": "正在加载 {}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:458"
+      ],
+      "source_hash": "3457b6ba0ec914da899d7519c98aa4136d7094240259627d80351e0b3627a108"
+    },
+    {
+      "source": "Vulkan NVFP4 {}: {}",
+      "text": "Vulkan NVFP4 {}：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrHost_Vk.cpp:593"
+      ],
+      "source_hash": "cc0cafa401b3a96064adcc3f240bc82398fb007aa383670d3c0148d4eb64970a"
+    },
+    {
+      "source": "Could not create native NR model: {}",
+      "text": "无法创建原生 NR 模型：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:97"
+      ],
+      "source_hash": "03f8f59d3d39ebfa26bb4c7cf9f2a70fef7b75ef39e1e55721314071858150e7"
+    },
+    {
+      "source": "FAILED to load the FP8 models, so a pass that asks for one is not applied: {}",
+      "text": "FP8 模型加载失败，使用 FP8 的遍次不生效：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:238"
+      ],
+      "source_hash": "2fce5e5f8c9e933b3deb909b1497676e0dccccdac98e4d0132b36d9bc90fa205"
+    },
+    {
+      "source": "loaded, assets {}",
+      "text": "已加载，资源路径：{}",
+      "pattern": true,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/dlssnr/NrNvfp4.cpp:245"
+      ],
+      "source_hash": "0592ea97d32f13c97784b3e994710bcdd1f82ea6dd2f3432166e8613d4d4d090"
+    },
+    {
+      "source": "patched",
+      "text": "已应用",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlock.cpp:187"
+      ],
+      "source_hash": "d7017ebcd65455e76e953d5b42fa96c3df28c7c3b616c7f069ed930fb4fae5fd"
+    },
+    {
+      "source": "the plugin changed while it was being patched",
+      "text": "应用期间插件发生变化",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlock.cpp:194"
+      ],
+      "source_hash": "61a6df19cdbf6373f840ce7f415b46a557c32172f0e04a49852e09e6745a773d"
+    },
+    {
+      "source": "its memory could not be made writable",
+      "text": "无法将相应内存设为可写",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlock.cpp:198"
+      ],
+      "source_hash": "dde298eaeb4d5ee8209b4a2a9c08eec07440a8e0ba1ac6b94891211f250fb408"
+    },
+    {
+      "source": "not matched",
+      "text": "未匹配",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlock.cpp:231"
+      ],
+      "source_hash": "32dd83c99484d9a5241d33e9a36e3ea37448d366fb1c9a45b85e3a9e6e19163d"
+    },
+    {
+      "source": "not writable",
+      "text": "不可写",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlock.cpp:244"
+      ],
+      "source_hash": "d93de559b0c26c147861d357f82922da6e87ff97a14ec421ba58d3e8485c4202"
+    },
+    {
+      "source": "ambiguous",
+      "text": "存在多个匹配项",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlock.cpp:253"
+      ],
+      "source_hash": "6a651134eb4b24becd9ad2eb0eebbc48114c8df2f9fdf737eee59154098952b1"
+    },
+    {
+      "source": "reused the Blackwell interpolation kernel",
+      "text": "已复用 Blackwell 插帧内核",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlock.cpp:582"
+      ],
+      "source_hash": "a752a0a0ab21bfef03e9260f4d5d40beb1ca7ab9cd9a8724da96074a337b6f40"
+    },
+    {
+      "source": "no compatible Blackwell interpolation kernel image",
+      "text": "没有兼容的 Blackwell 插帧内核映像",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlock.cpp:583"
+      ],
+      "source_hash": "8f31c7277f39cf889c02b39f8e6b0afbf3f9814125479451529977067c5eac99"
+    },
+    {
+      "source": "found",
+      "text": "已找到",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:85"
+      ],
+      "source_hash": "bcc649cfdb8cc557053da67df7e7fcb740dcf7f721cebe1f2082597ad0d5e7d8"
+    },
+    {
+      "source": "not a readable module image",
+      "text": "无法读取模块映像",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:87"
+      ],
+      "source_hash": "d3d0f07a4785702ee6b64819434bbdf773b5cebba6cc6f80912c72eb80112de6"
+    },
+    {
+      "source": "the fallback message is not in this plugin",
+      "text": "此插件不包含回退提示",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:89"
+      ],
+      "source_hash": "5e2a4f9617d2f67e6bc9d42f5a3c336b369087f22f0de39f0ed8fc02468332c9"
+    },
+    {
+      "source": "the fallback message appears more than once",
+      "text": "存在多个回退提示",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:91"
+      ],
+      "source_hash": "5954e9b2217aa1a60ef914a05c2849b983c7735736b1170394aad3516749d19a"
+    },
+    {
+      "source": "nothing in the plugin refers to the fallback message",
+      "text": "插件没有引用回退提示",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:93"
+      ],
+      "source_hash": "626398a6e91d1056ee14324406c5415298552c35e7e3904e632314b619a9a834"
+    },
+    {
+      "source": "more than one piece of code refers to the fallback message",
+      "text": "有多处代码引用回退提示",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:95"
+      ],
+      "source_hash": "8f526e9388f0aef013a62e9ef9fb2dddbeeea29d647a216ab26c20225313c49a"
+    },
+    {
+      "source": "could not read the fallback's flip-metering state",
+      "text": "无法读取回退方案的翻转计时状态",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:97"
+      ],
+      "source_hash": "fe0957ffdd67ad4a94cd33bf8ffbe7683ad4509eb29051f801d70dd664d73481"
+    },
+    {
+      "source": "the fallback writes more than one state",
+      "text": "回退方案写入了多个状态",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:99"
+      ],
+      "source_hash": "6bda36c19ce262e321f10cdd74970e949fad2189be33594974fe366fdcdaa967"
+    },
+    {
+      "source": "no other store to that state that can be patched",
+      "text": "没有可修改的其他状态写入位置",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:101"
+      ],
+      "source_hash": "62d13160f320b950db76f32c41dd3ce57d27e772aefefa2205e8df43c8eb59c1"
+    },
+    {
+      "source": "too many stores to that state",
+      "text": "该状态的写入位置过多",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:103"
+      ],
+      "source_hash": "802de27880da225a230eff0c4f01a51fe43725c887118f4431d30e11edd40605"
+    },
+    {
+      "source": "stores to that state overlap",
+      "text": "该状态的写入位置相互重叠",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:105"
+      ],
+      "source_hash": "33bf6bde7cef257f915bc3d9f047e794bbfab6f4f4a872fed3508e416569db0d"
+    },
+    {
+      "source": "unknown",
+      "text": "未知",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockFlip.h:108"
+      ],
+      "source_hash": "b23a6a8439c0dde5515893e7c90c1e3233b8616e634470f20dc4928bcf3609bc"
+    },
+    {
+      "source": "no supported temporal-kernel descriptor found",
+      "text": "没有找到受支持的时序内核描述符",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockPtx.h:537"
+      ],
+      "source_hash": "94bf1abcc0db5576911867c99306ba94673ea9bef02475f8bf048956501e10b9"
+    },
+    {
+      "source": "no descriptor slot was writable",
+      "text": "没有可写的描述符位置",
+      "pattern": false,
+      "state": "machine_translated",
+      "occurrences": [
+        "OptiScaler/framegen/dlssg/MfgUnlockPtx.h:577"
+      ],
+      "source_hash": "0ba66f6ca2cbf6d89f4837650e59b68e03e30141dc7d207ad8f03d80f081db5e"
     }
   ]
 }

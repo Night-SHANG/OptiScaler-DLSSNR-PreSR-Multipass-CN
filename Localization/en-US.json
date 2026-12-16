@@ -678,6 +678,14 @@
       "text": "Ultra Quality",
       "source_hash": "c51ba4f1de00f431f933aa84c16fc3fcae518549488ca066a32a2acfbf49a56f"
     },
+    "ui.auto.8fbf9c7d0bf5": {
+      "text": "Unbound",
+      "source_hash": "6c9fa4e7961ea18064615efdabb4ea377a35f348b4c70853cc347492749ac73a"
+    },
+    "ui.auto.bc7819b34ff8": {
+      "text": "Unknown",
+      "source_hash": "b764cdc0eab7137467211272fa539f1260d1bf2e71bcf6ff3bdc960f5c16aa14"
+    },
     "ui.auto.4136979d06ff": {
       "text": "Unused",
       "source_hash": "231aedffacea10497c1851e05277da1baa518600f56ebd2123410bc90e7a0190"
@@ -861,6 +869,10 @@
     "ui.auto.f9ad1c27cdc8": {
       "text": "Makes a copy of the depth buffer\nCan fix broken visuals in some games on AMD GPUs under Windows\nCan cause stutters, so best to use only when necessary",
       "source_hash": "0cbd4c8ae58d4ca966a08f8b9b61415abb22c8f9625c72105587ee240897fd47"
+    },
+    "ui.auto.7aeee1096f9b": {
+      "text": "Only FSR1 and Bicubic are supported when Ratio is below 1.0.",
+      "source_hash": "de864898f915add738b6d717efc85bb7b012272e0663735f146d42898391facd"
     },
     "ui.auto.59f2a904143a": {
       "text": "Opti",
@@ -2133,6 +2145,10 @@
     "ui.auto.7ea6225dcb9a": {
       "text": "Reset List",
       "source_hash": "290fe6848f6ec9867be487c935ff0ebc70ac8884b4941890c0971bfdca0c755a"
+    },
+    "ui.auto.4c5944890266": {
+      "text": "Always track resources, might cause performance issues\n, but also might fix HUDFix related crashes!",
+      "source_hash": "620a8c66523f2b7192531ce426b84a0f1c5408e5f2a55dd46f7cf5dc18ed41b8"
     },
     "ui.auto.9f298520a655": {
       "text": "Disable tracking of CreateRenderTargetView\nThis might help filtering of wrong HUDless resources",
@@ -3682,14 +3698,6 @@
       "text": "Frame timing fix##ada",
       "source_hash": "eb1d186592143dd7a3bc454fe1f56cf5e95cc3d1a0708bd354eaf38fd5d7534b"
     },
-    "ui.auto.af7293504996": {
-      "text": "Retarget",
-      "source_hash": "e6c0d040b8f863294d21f03dfd6a272c544fbf536bf5d41ac07fbc0c3f05240f"
-    },
-    "ui.auto.77251bbc9d5e": {
-      "text": "Ptx",
-      "source_hash": "ec18e3e1e80dfc7ddb47fe2edba2b17c0e9fdb9d8892860ee0b4ea4dc0b02be2"
-    },
     "ui.auto.83d4c9653fe4": {
       "text": "Not applied yet: DLSSG has not loaded.",
       "source_hash": "34d310099d4ebca0d1af813a0b44590ab54a84fec109f2d5216b05ef628f432c"
@@ -4253,6 +4261,298 @@
     "ui.auto.fa0bfebd7847": {
       "text": "Can't load amd_fidelityfx_dx12\nDid you forget to extract that dll?",
       "source_hash": "d7242fcf690bf26f8a8281badd1a2ac3b2d95f9a57eaa7f706087ee06bb8660a"
+    },
+    "ui.auto.eb93476451f0": {
+      "text": " ({} Doesn't support more than {}x)",
+      "source_hash": "a33312e6ae1fc4f29b8d94bd94873dabc78f0a4bd68c9b33293438bd21873f9e"
+    },
+    "ui.auto.94fb307d654e": {
+      "text": " ({} off)",
+      "source_hash": "c06a766e1b89bfb4a635c8b9d268ed7153c2f1305d3719952989e87ea03e5a55"
+    },
+    "ui.auto.8e34943c353e": {
+      "text": "Simulation",
+      "source_hash": "45314e97b0c26a862b5411d0a943d801583e13bb5d104382ed7a2f4773969e66"
+    },
+    "ui.auto.154da6d4dc1b": {
+      "text": "RenderSubmit",
+      "source_hash": "2b4713d34f5b385f50b2b2760b9247b7c17ea8d3d3af6d3f21a8ab6205dac897"
+    },
+    "ui.auto.4e9f7a31eef4": {
+      "text": "Present",
+      "source_hash": "43f9b89c0b9d22d8110ead813ea3949f20592a8bfc3c777d2d49e64da3b0cc9b"
+    },
+    "ui.auto.b5c7d8b545ea": {
+      "text": "Driver",
+      "source_hash": "9fe4c68ec20dda7c6b1d3f760e5e6af6b9802897cd59f084b99c68b2ac01574c"
+    },
+    "ui.auto.89422a4b6271": {
+      "text": "RenderQueue",
+      "source_hash": "95e7d02c935d0d1ea495654ee431e85f1ab74c12ffd032f0b3deb84708faf729"
+    },
+    "ui.auto.e018cfb511ee": {
+      "text": "GpuRender",
+      "source_hash": "4880e7e873e86537817fcdc3669974e2d0efea25533a235aba02b5dbcb889fdf"
+    },
+    "ui.auto.3cf95181221a": {
+      "text": "%.2f",
+      "source_hash": "23476dd8830dd75977ce4064f0c9da217df4b50d3c6eeb2a2f7ae8bf770c806d"
+    },
+    "ui.auto.339567ab11a3": {
+      "text": "%.3f",
+      "source_hash": "0e29a872795a929957702ca02a02eb31ad56eea9cc691ffb18cef6e6db71b294"
+    },
+    "ui.auto.37ee1fb5481f": {
+      "text": "Override Preset",
+      "source_hash": "9cea63393766c4e811ef3671778ad1ce5ec06c83888b03ae5f176db1329e0dc8"
+    },
+    "ui.auto.3120d76cf371": {
+      "text": "DLAA Preset",
+      "source_hash": "ee72ea1915db8ac7624bf2a72b116b7c4c4a952657ad57707753f937f68b3dc5"
+    },
+    "ui.auto.43891b35a99a": {
+      "text": "UltraQ Preset",
+      "source_hash": "ce50022e89a971ccc7bd43b2d994aa5398ee211bc342efc6fe593fa8eeab782b"
+    },
+    "ui.auto.65f498cfe552": {
+      "text": "Quality Preset",
+      "source_hash": "d730f56026c68ded1f1f683046f1699b59290449b0a4c4c2295047c02eab053d"
+    },
+    "ui.auto.84c337b236c3": {
+      "text": "Balanced Preset",
+      "source_hash": "5f72a283af002d13d89765730edf93894f84c08cdfaf87802636c64e4eced1ad"
+    },
+    "ui.auto.07e724ff00bd": {
+      "text": "Perf Preset",
+      "source_hash": "d29093df1feb489ad8ab4e38ca55053db469c86ebffa1947eda9d6ad17e58257"
+    },
+    "ui.auto.a27c5ab1f230": {
+      "text": "UltraP Preset",
+      "source_hash": "a8a89d27d3c7101b8db06a559d918de1be86e9dd2fc52192842258fc45032589"
+    },
+    "ui.auto.c8011bfa6ef6": {
+      "text": "Above 2X, every generated frame can land at the midpoint between two real frames, so 3X/4X\nshows more frames but no smoother motion. This gives each its own time.\nAuto / Reuse Blackwell kernel: uses the Blackwell interpolation kernel the DLSSG module\nalready carries. This is the default.\nRewrite blend weight: edits the Ada kernel's PTX instead. It only works on DLSSG builds\nit recognises. Try it only if 3X/4X motion is not smoother.\nini: [DLSSG] AdaTemporalFix. Save Settings and restart to apply.",
+      "source_hash": "1cb16022b87af3eaeec7489abfa37e8f1c6a97de3db3d44ce729a4fed515ebec"
+    },
+    "ui.auto.e12600732e6e": {
+      "text": "Asking for more than one generated frame while hardware flip metering is on can freeze the picture.\nThis edits NVIDIA's Streamline DLSS-G plugin in memory, when it loads, so that it paces in\nsoftware instead. It refuses unless the plugin's code is of the shape it recognises.\nUse it only if 3X or more freezes. [NvApi] DisableFlipMetering=true (ini only) is milder; try\nthat first.\nini: [DLSSG] AdaFlipMeteringPatch. Save Settings and restart to apply.",
+      "source_hash": "8887aa911eeee6bef214ebf84511b73a1794e95d6da5b11e320a104cb25107e2"
+    },
+    "ui.auto.1c9306cd791f": {
+      "text": "OptiFG (Upscaler)",
+      "source_hash": "e8d691a8b21638b8b9e90728c2509d55ad07821e0749d662784e4ef2eee3a922"
+    },
+    "ui.auto.cff7a591518d": {
+      "text": "Upscaler must be enabled\n\nCan be used with any FG Output, but might be imperfect with some\nTo prevent UI glitching, HUDfix required",
+      "source_hash": "8536ba96d88fb131ac3f4a423ffd237a178e759ca4e757db62d9c567ce0c0ea9"
+    },
+    "ui.auto.87149bf80417": {
+      "text": "DLSSG via Streamline",
+      "source_hash": "6d897aa8e4d8a73cd3b23853b8f900efeb6610979d76e79f7dc3c5356be6b929"
+    },
+    "ui.auto.6d2fea459e8d": {
+      "text": "Can be used with any FG Output\n\nRequires enabling DLSS-FG in game settings\nSupports HUDless out of the box\n\nLimited to games that use Streamline",
+      "source_hash": "53f63aa1fcabacc565b5e797e9fb959c26d266174473a2fcb840056fdd5304e1"
+    },
+    "ui.auto.8909616dbfd7": {
+      "text": "DLSSG via Nvngx",
+      "source_hash": "dd766f84885610885954c40893492ff714b0f299e63ea3b610236b71e468d83f"
+    },
+    "ui.auto.614d7af28e90": {
+      "text": "Limited to variants of FSR FG\n\nRequires enabling DLSS-FG in game settings\nSupports HUDless out of the box\nUses Streamline swapchain for pacing",
+      "source_hash": "13047e7bdaa6dbabbd0f848c607fa54f95e55ae48fbe63822bccd75b9fe6ad3a"
+    },
+    "ui.auto.eb3bfe56255f": {
+      "text": "FSR 3.1 FG",
+      "source_hash": "ac913f7ac5c8ba74d4833bc0bb9de0611d32ec0b7c12d6d24dda31cdc715cdbb"
+    },
+    "ui.auto.521fdb316d6c": {
+      "text": "Can be used with any FG Output\n\nRequires enabling FSR-FG in game settings\nSupports HUDless out of the box",
+      "source_hash": "8d99d960510b58c5be0ae28eca332eeab81481aeff2cc69d587d91540c4e6681"
+    },
+    "ui.auto.bb451b06bba4": {
+      "text": "FSR 3.0 FG",
+      "source_hash": "99851a2481bad9ee51e62c9b97d72557e4c7a369e34bb29076f701e96137752c"
+    },
+    "ui.auto.936c676a8416": {
+      "text": "FSR FG",
+      "source_hash": "1564475c50b22306b0f530a0057fdca4e39bdeec0946105589f219ffdf03d8dd"
+    },
+    "ui.auto.69ee8643e0b4": {
+      "text": "FSR3/4-FG, RDNA4 autoupgrades to FSR4-FG\n\nFSR4-FG sometimes better/worse than XeFG",
+      "source_hash": "9e95299cbe456e5bf2739bd6949277fe2b91591ce11fed3cf075cbd573ebb65c"
+    },
+    "ui.auto.9b677f7cc165": {
+      "text": "DLSSG output\nCan be used in conjuction with Nukem's for example",
+      "source_hash": "5a63463a85ebbd23879acc83f2e91daa38bae6f8a9f6d1cdd7d4b1e0e1545380"
+    },
+    "ui.auto.f7decf4a0a09": {
+      "text": "XeFG - heaviest, but best universal FG\n\nXeFG 3 overall deals best with HUD\n\nEnable UI Composition if HUD ghosting",
+      "source_hash": "f9b323c1517e2a477ee700857b0fb15a52515e0bf230bd81a63d629195680a8f"
+    },
+    "ui.auto.5273b49a8e1b": {
+      "text": "None (Real DLSSG)",
+      "source_hash": "c21078b5f5efa98f50a56d848a8977ded2a361003afd9c8f5b02cd12d325af62"
+    },
+    "ui.auto.8c2c4b3c4e60": {
+      "text": "Real DLSSG, For RTX 40xx and above",
+      "source_hash": "d68b85ffbeb6ad7622f45fbca07dcb9b0949ab8db6019263ade6a14ea1e973af"
+    },
+    "ui.auto.0183de320a81": {
+      "text": "Nukem's",
+      "source_hash": "cba21e52089ffb97d675bb240a75d9949dff04e33ee0c35ce58a14b5a421fda7"
+    },
+    "ui.auto.0ecf2b250d87": {
+      "text": "FSR 3 FG",
+      "source_hash": "f28b7b8f1fc9c1ce3b54c188eae2c711fb833e6fa8f80a2d4e8a191232ce3fbb"
+    },
+    "ui.auto.f601466a9d7e": {
+      "text": "Enabler",
+      "source_hash": "966318b8383bb496e6878035fd40f8b2e96a331a6ca82a71a53f6f2d3b074b9b"
+    },
+    "ui.auto.189b08bbce61": {
+      "text": "FSR 3 MFG mod",
+      "source_hash": "0453649fc4edbaa21dd747d7c0a342a601b422792624f499e4ab284cf6f6ac7a"
+    },
+    "ui.auto.1b9ee8be7d56": {
+      "text": "FSR 3/4 FG",
+      "source_hash": "807d272601ad8d38ad1ab872eb743648cb4103b73430ae806a547bdaf1287e98"
+    },
+    "ui.auto.e20548b39c76": {
+      "text": "FSR 3/4 FG using the FFX upgrade\n\nPartially based on Nukems, uses SL swapchain\nPossibly better performance and frame pacing compared to FSR-FG output",
+      "source_hash": "aa5beed352ad9e38788f1598d2a61ca03838a50f700152d79db763f165f5973d"
+    },
+    "ui.auto.42a870de562d": {
+      "text": "FFX + Enabler",
+      "source_hash": "01787e96f82bfd5a82821d62c71299fd02dd1da21c6d4e2db5f8f939f6731d60"
+    },
+    "ui.auto.2d86b698450c": {
+      "text": "Use if FSR4-FG is supported, otherwise stick to Enabler\n\nFFX used for the middle fake frame, Enabler for the rest\n\n2x - FFX\n3x - Enabler\n4x - FFX + Enabler\n5x - Enabler\n6x - FFX + Enabler\n\nDue to pacing, only odd number of fake frames are able to use FFX",
+      "source_hash": "b5dba2b231c77fec39bb604b6ab0f6fcd44408de270fcf09c7199bb19ea1089e"
+    },
+    "ui.auto.6e804fa3a3b1": {
+      "text": "%.0f",
+      "source_hash": "63f74afd08c99263f169c259944250970e75ad6a21066f00ae53bd1596357ba9"
+    },
+    "ui.auto.16b5d7df20f6": {
+      "text": "%.1f",
+      "source_hash": "92b69c9ce0b71ab61cfde91a99f232f39ed03c3201d75a1fc35b32eab2c53945"
+    },
+    "ui.auto.c3f7e9501822": {
+      "text": "FSR Anti-Lag 2.0",
+      "source_hash": "c5128f27f4c397e414b1624488521c43cec62e9fe25124a9db824067d25bd106"
+    },
+    "ui.auto.c64e7f3d0810": {
+      "text": "Vulkan AntiLag",
+      "source_hash": "546f8d729800d605f8c534c588bea5840a8b1dac5c7f2bf066c0a6d271fb5302"
+    },
+    "ui.auto.898b3534228a": {
+      "text": "Game's XeLL",
+      "source_hash": "d1c460f123728a05e8b1f8c84e7f30a1b1123529eee8b81bc056e720c8998438"
+    },
+    "ui.auto.b4a100ebc4c1": {
+      "text": "Fallback",
+      "source_hash": "325e84939c6410fa2e09372b2b49328fdf22136efbd5ca1d6746667edfb92abc"
+    },
+    "ui.auto.a1d1ef6c2d70": {
+      "text": "%.4f",
+      "source_hash": "0331999295e38c29207cff202dcabd4ea3de7ad1033da5bde7e8fbfce47823cd"
+    },
+    "ui.auto.468f2fd4442a": {
+      "text": "%.1f%% of screen",
+      "source_hash": "ee53e10566f34825d3313160700a6e7338906611ff79bd7574d8bfa41740683c"
+    },
+    "ui.auto.f8438dc1e8e6": {
+      "text": "%.2f%% of screen",
+      "source_hash": "6a7441e2dcf46c955ff1d2e726ff28a1c1cb17073d1a5c3dfe837189c2b1c259"
+    },
+    "ui.auto.e24d9d89afc2": {
+      "text": "%.1f%%",
+      "source_hash": "7f0048e4ab893dabcadd823647ef01e2aa4a64ef9eea527a72361f27a9ef78d9"
+    },
+    "ui.auto.dc0773a0f05f": {
+      "text": "%.0f px",
+      "source_hash": "66bb41a51bd97a4d00061022de493b94a0cb209e731329d7f4c40b87603bdd1c"
+    },
+    "ui.auto.1d0c8304baed": {
+      "text": "Color",
+      "source_hash": "6b73191a0a4b67420e61d51c9f207c35277eaf18fbbf5beb52a320a23fe09653"
+    },
+    "ui.auto.df0e298e3562": {
+      "text": "Depth",
+      "source_hash": "f1dbc33978a95b952b19bfc0da8f928e8e3958930810988de2f6e4bd8b27ce01"
+    },
+    "ui.auto.862ee3b17a82": {
+      "text": "Exposure",
+      "source_hash": "cc5454a4b7ce211370dcd2aa0ae58d6b564eee7940b42de516d05f5b269c414b"
+    },
+    "ui.auto.8aadf1657da5": {
+      "text": "Mask",
+      "source_hash": "e368929abd3614e92ad17e56175b67d1f6ba94aca92ab43b7f16f31764ff7447"
+    },
+    "ui.auto.9f2f65e089b7": {
+      "text": "Profile saved.",
+      "source_hash": "c1632eafd4468cab3df4f295036e771d5c24441c4971f26993a28972006284b1"
+    },
+    "ui.auto.ac78013aea28": {
+      "text": "Could not save profile.",
+      "source_hash": "defe8bab5ce097c40bf02160342743e21b0b06033ac5e7037abf6c8f2346f200"
+    },
+    "ui.auto.f4cc5ee75261": {
+      "text": "Choose a saved profile",
+      "source_hash": "fa1619135c92e337c8233e17634cb43772acd048a77c91ad006a128a6c78ff88"
+    },
+    "ui.auto.f0a8c4d668e1": {
+      "text": "Profile loaded.",
+      "source_hash": "a327964fec5887f05dd2c00f112adf4bf6eef547860b6c2e7fb4e7a71bdc33b8"
+    },
+    "ui.auto.89e52335b693": {
+      "text": "Could not load profile.",
+      "source_hash": "c8e595980f81f4d3db973dbf20fc4b6ef4a10b62e640d19b6f44ac49fdc17bea"
+    },
+    "ui.auto.c4bd26a718fc": {
+      "text": "%.6f",
+      "source_hash": "6772b9b20015ca6596057d55f0f406bcd124c9163e85bee6a65b1cae2fcc59f0"
+    },
+    "ui.auto.57f5f5efbc59": {
+      "text": "Menu",
+      "source_hash": "99af6606ff9d6cd5154d4d4e9c21e325086d3e904677cdb41d363c8a3480f862"
+    },
+    "ui.auto.6c31f0812b8a": {
+      "text": "FPS Overlay Cycle",
+      "source_hash": "d991c22962b414ff90b5ae44bfdedabb7f9decf0cd03bd16704c60cca2a8141f"
+    },
+    "ui.auto.aef624f621f3": {
+      "text": "Neural Rendering",
+      "source_hash": "24540356da42debe2b7e11f4b3e899e6827323824bba19a558fb2959af25291e"
+    },
+    "ui.auto.56a8f43337be": {
+      "text": "Open Wiki (?)",
+      "source_hash": "668cc0d362a9d1b3091db966c3c7717551a07ed59e63dbe2bc5bfce6dbfcf54d"
+    },
+    "ui.auto.439ac6327d9e": {
+      "text": " or ",
+      "source_hash": "e1a3e78cb5c8858631bf81f94369a0be3fd2aebb9e852e66368b381c8feef91f"
+    },
+    "ui.auto.15a207d82214": {
+      "text": "On + Ext",
+      "source_hash": "2fb105e383fc68740cc8fb9b9e66bb84558126ff0b715bd9cf6e134238fe8b5d"
+    },
+    "ui.auto.47715efd55f8": {
+      "text": "Just Ext",
+      "source_hash": "7c0c5a7d0bb5be653c4eaf3a55d452d0927333152b4115e640c41eefa1ea98d2"
+    },
+    "ui.auto.c032adc1ff62": {
+      "text": "X",
+      "source_hash": "4b68ab3847feda7d6c62c1fbcbeebfa35eab7351ed5e78f4ddadea5df64b8015"
+    },
+    "ui.auto.0ece3995063b": {
+      "text": "D3D12 only; not applicable to DX11.",
+      "source_hash": "2afca8b9c113716c5689a33d11cde58cc783f8135684c78f95d3c5dc374b915d"
+    },
+    "ui.auto.f6ce7b7762e1": {
+      "text": " (inactive)",
+      "source_hash": "04fb4ea05719cfc365f0f0f8b784f3abdd49e6912aeb5a910fdf4ff6e61b9e45"
     }
   }
 }

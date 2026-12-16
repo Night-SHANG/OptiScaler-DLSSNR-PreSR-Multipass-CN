@@ -55,6 +55,18 @@ int main() {
  using OptiScalerCN::Status::Translate;
  assert(OptiScalerCN::Loc::DS("private DLSS SR created; waiting for a later submission epoch [1:1 pass 2.35 ms, private SR 1.20 ms]")=="独立 DLSS SR 已创建；正在等待后续提交周期 [1:1 Pass 2.35 ms，独立 SR 1.20 ms]");
  assert(OptiScalerCN::Loc::DS("unknown status [1:1 pass 2.35 ms]")=="unknown status [1:1 pass 2.35 ms]");
+ using OptiScalerCN::Loc::DS;
+ assert(DS("Calibration did not start: There is no preset named \"Off\".")=="未启动校准：找不到名为“Off”的预设。");
+ assert(DS("Off after failure: out of memory")=="失败后已关闭：内存不足");
+ assert(DS("Calibrated pass 2 to \"Off\" with 70 measurements. Likeness: 1 dB before, 2 dB after. Intensity 0.50 -> 0.70, Local tone 0.00 -> 0.10.") ==
+        "已将第 2 遍校准为“Off”，共测量 70 次。 相似度：校准前 1 dB，校准后 2 dB。 强度 0.50 -> 0.70, 局部色调 0.00 -> 0.10.");
+ auto complex = DS("Calibrated pass 1 to \"my preset\" with 6 measurements. Likeness of the environment: 5 dB before, 8 dB after. Of the skin (1.8 % of the frame): 2 dB before, 3 dB after. (Two pictures of the preset to match: 34 dB.) Skin detail 0.52 -> 0.99. \"Separate skin / environment controls\" was switched on.");
+ assert(complex.find("my preset") != std::string::npos && complex.find("1.8%") != std::string::npos);
+ assert(complex.find("34 dB") != std::string::npos && complex.find("已启用") != std::string::npos);
+ assert(complex.find("before") == std::string::npos && complex.find("Likeness") == std::string::npos);
+ OptiScalerCN::Loc::detail::activeLanguage="en-US";
+ assert(DS("Calibrated pass 2 to \"Off\" with 70 measurements.")=="Calibrated pass 2 to \"Off\" with 70 measurements.");
+ OptiScalerCN::Loc::detail::activeLanguage="zh-CN";
  const auto& rows = OptiScalerCN::Generated::kStatusTranslations;
  assert(Translate("Off",rows)=="关闭");
  constexpr OptiScalerCN::Status::Entry boundary[] = {

@@ -4,6 +4,7 @@ import argparse, re, shutil, subprocess, sys
 from pathlib import Path
 from loclib import *
 from ui_scan import find_ui_candidates
+from presr_ui import patch_presr_display
 
 INCLUDE_LINE = '#include "localization/Localization.h"\n'
 
@@ -91,6 +92,7 @@ def patch_font_and_init(path: Path):
 
 def patch_dynamic_helpers(path: Path):
     text, source_encoding = read_source_text(path)
+    text = patch_presr_display(text, path.name)
     # Only the button's visible prefix is localized; keep the ID delimiter
     # and the existing dynamic suffix byte-for-byte intact.
     if path.name in ('DlssNr_MenuControls.cpp', 'DlssNr_MenuModel.cpp'):
@@ -151,6 +153,8 @@ def instrument_file(path: Path, rel: str, rules: dict, source_to_key: dict):
             repl=f'OptiScalerCN::Loc::T("{key}", {c.original_expr})'
         changes.append((c.start,c.end,repl))
     if not changes: return 0
+    if any(a[1] > b[0] for a, b in zip(changes, changes[1:])):
+        raise RuntimeError(f'integration conflict: overlapping UI rewrites in {rel}')
     for a,b,repl in reversed(changes): text=text[:a]+repl+text[b:]
     # Localized lookup arrays require runtime initialization, not constexpr.
     # Restrict this change to arrays whose initializer actually contains Loc::T.
@@ -170,7 +174,8 @@ def patch_status_display(path: Path):
     expressions = {
         'DlssNr_Menu.cpp': ['DlssNr::FinishedVkStatus()', 'DlssNr::FinishedPictureStatus()',
                            'DlssNr::DeferredDlssStatus()', 'DlssNr::DenoiseFirstStatus()', 'reason'],
-        'DlssNr_MenuControls.cpp': ['status.spatialStatus'],
+        'DlssNr_MenuControls.cpp': ['status.spatialStatus', 'problem', 'note'],
+        'DlssNr_MenuPresets.cpp': ['state.message', 'report.text'],
         'DlssNr_MenuPlacement.cpp': ['DlssNr::FinishedVkStatus()', 'DlssNr::FinishedPictureStatus()', 'DlssNr::DeferredDlssStatus()'],
     }.get(path.name, [])
     for expr in expressions:
@@ -178,6 +183,8 @@ def patch_status_display(path: Path):
         replacement = 'OptiScalerCN::Loc::DS(' + expr + ').c_str()'
         # Do not modify producers, identifiers, stored status or log arguments.
         text = text.replace(original, replacement)
+    if path.name == 'DlssNr_MenuControls.cpp':
+        text = re.sub(r'(ImGui::TextDisabled\([^;]*?), status\);', r'\1, OptiScalerCN::Loc::DS(status).c_str());', text)
     if path.name == 'DlssNr_MenuPlacement.cpp':
         text = text.replace(', reason);', ', OptiScalerCN::Loc::DS(reason).c_str());')
     if path.name == 'DlssNr_MenuInput.cpp':
@@ -206,11 +213,11 @@ def main():
         rel=p.relative_to(args.source).as_posix()
         total += instrument_file(p,rel,rules,source_to_key)
 
-    for name in ('DlssNr_Menu.cpp', 'DlssNr_MenuControls.cpp', 'DlssNr_MenuPlacement.cpp', 'DlssNr_MenuInput.cpp'):
+    for name in ('DlssNr_Menu.cpp', 'DlssNr_MenuControls.cpp', 'DlssNr_MenuPlacement.cpp', 'DlssNr_MenuInput.cpp', 'DlssNr_MenuPresets.cpp'):
         status_menu = args.source/'OptiScaler'/'dlssnr'/name
         if status_menu.exists(): patch_status_display(status_menu)
 
-    for name in ('DlssNr_MenuControls.cpp', 'DlssNr_MenuModel.cpp'):
+    for name in ('DlssNr_MenuControls.cpp', 'DlssNr_MenuModel.cpp', 'DlssNr_MenuOverlay.cpp', 'DlssNr_Menu.cpp'):
         controls = args.source/'OptiScaler'/'dlssnr'/name
         if controls.exists(): patch_dynamic_helpers(controls)
 

@@ -43,7 +43,7 @@ $supportsRtx40Mfg = $packagerCommand.Parameters.ContainsKey('EnableRtx40Mfg')
 # EnableRtx40Mfg dual-build contract and no longer needs the old hybrid helper.
 $commonParameters = @('Verbose','Debug','ErrorAction','WarningAction','InformationAction','ProgressAction',
                       'ErrorVariable','WarningVariable','InformationVariable','OutVariable','OutBuffer','PipelineVariable')
-$knownPackagerParameters = @('Version','SkipBuild','HybridAssetsDirectory','EnableRtx40Mfg')
+$knownPackagerParameters = @('Version','SkipBuild','HybridAssetsDirectory','EnableRtx40Mfg','Nvfp4Assets')
 $unknownMandatory = @()
 foreach ($item in $packagerCommand.Parameters.GetEnumerator()) {
     if ($commonParameters -contains $item.Key) { continue }
@@ -62,6 +62,17 @@ if ($unknownMandatory.Count -gt 0) {
 }
 if (-not $supportsHybridAssets -and -not $supportsRtx40Mfg) {
     throw "Unsupported upstream package_release.ps1 contract: expected HybridAssetsDirectory or EnableRtx40Mfg"
+}
+
+# Newer tags ship over 1 GB of model files per variant outside the source
+# tree. CI retains only the overlays; publishing reuses SHA-pinned originals.
+if ($packagerCommand.Parameters.ContainsKey('Nvfp4Assets')) {
+    $commit = (git -C $SourceRoot rev-parse HEAD).Trim()
+    $nrArgs = @('build', '--source', $SourceRoot, '--out', $OutputDir, '--commit', $commit)
+    if ($env:GITHUB_EVENT_NAME -eq 'pull_request') { $nrArgs += '--compact' }
+    & python (Join-Path $PSScriptRoot 'package_nr.py') @nrArgs
+    if ($LASTEXITCODE -ne 0) { throw 'Failed to verify or package the localized NR build.' }
+    return
 }
 
 $hybridScratch = $null
@@ -148,7 +159,7 @@ function Invoke-UpstreamPackage {
 
     Push-Location $SourceRoot
     try {
-        & $upstreamPackager @args
+        & $upstreamPackager @args | Out-Host
         if (-not $?) { throw "Upstream package_release.ps1 failed for $PackageVersion" }
     }
     finally {

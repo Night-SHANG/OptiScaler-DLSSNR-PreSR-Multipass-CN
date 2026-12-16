@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
+from functools import lru_cache
 import ast, fnmatch, hashlib, json, re
 from dataclasses import dataclass
 from pathlib import Path
@@ -114,6 +115,7 @@ def extract_string_expression(expr: str) -> str | None:
     if not parts or expr[pos:].strip(): return None
     return ''.join(parts)
 
+@lru_cache(maxsize=4)
 def mask_cpp(text: str) -> str:
     out=list(text); i=0; n=len(text); state='code'
     while i<n:
@@ -327,6 +329,7 @@ def find_vararg_literal_candidates(text: str, rel: str, rules: dict) -> list[Can
     """
     masked=mask_cpp(text); out=[]
     for name,start_index in rules.get('vararg_literal_calls',{}).items():
+        if name not in masked: continue
         pattern=re.compile(r'(?<![\w:])'+re.escape(name)+r'\s*\(')
         for m in pattern.finditer(masked):
             p=masked.find('(',m.start(),m.end()+2)
@@ -356,7 +359,7 @@ def find_nested_ui_call_candidates(text: str, rel: str, rules: dict) -> list[Can
             outer_calls.update(scoped.get('calls',{}))
     nested_rules=rules.get('nested_ui_calls',{})
     for outer,indexes in outer_calls.items():
-        if outer.startswith('.'): continue
+        if outer.startswith('.') or outer not in masked: continue
         pattern=re.compile(r'(?<![\w:])'+re.escape(outer)+r'\s*\(')
         for m in pattern.finditer(masked):
             p=masked.find('(',m.start(),m.end()+2)
@@ -401,6 +404,10 @@ def find_scoped_c_string_array_candidates(text: str, rel: str, rules: dict) -> l
     masked=mask_cpp(text); out=[]
     pattern=re.compile(r'(?:(?:static|constexpr)\s+)*const\s+char\s*\*\s*(?:const\s+)?[A-Za-z_]\w*\s*\[\s*\]\s*=')
     for m in pattern.finditer(masked):
+        table = re.search(r'(\w+)\s*\[\s*\]\s*=',m[0])[1]
+        if rel == "OptiScaler/menu/menu_common.cpp" and table == "stored":
+            continue  # These strings are INI values, not the visible combo.
+        static_menu_data = rel == "OptiScaler/menu/menu_common.cpp" and table in ("overlayRowNames","overlayRowTips")
         brace=masked.find('{',m.end())
         semi=masked.find(';',m.end())
         if brace < 0 or (semi >= 0 and brace > semi): continue
@@ -412,7 +419,7 @@ def find_scoped_c_string_array_candidates(text: str, rel: str, rules: dict) -> l
             if any(re.fullmatch(rx, visible) for rx in rules.get('c_string_array_exclude_regex', [])):
                 continue
             out.append(Candidate(rel,'c-string-array',0,source,left,right,
-                                 text.count('\n',0,left)+1,expr,True))
+                                 text.count('\n',0,left)+1,expr,not static_menu_data))
     return out
 
 
@@ -424,6 +431,7 @@ def find_conditional_arg_literal_candidates(text: str, rel: str, rules: dict) ->
     """
     masked=mask_cpp(text); out=[]
     for name in rules.get('conditional_literal_calls', []):
+        if name not in masked: continue
         prefix = '' if name.startswith('.') else r'(?<![\w:])'
         pattern=re.compile(prefix+re.escape(name)+r'\s*\(')
         for m in pattern.finditer(masked):
@@ -493,6 +501,7 @@ def find_candidates(text: str, rel: str, rules: dict) -> list[Candidate]:
     # Longest first avoids matching Text inside TextColored.
     names=sorted(calls, key=len, reverse=True)
     for name in names:
+        if name not in masked: continue
         # Method pseudo-name begins with dot.
         if name.startswith('.'):
             pattern=re.compile(re.escape(name)+r'\s*\(')

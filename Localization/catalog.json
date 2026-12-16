@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "master",
-  "upstream_commit": "6125a75b37f7e2a408e31934f4827e5660429203",
+  "upstream_commit": "a8a7a950c9fc1fe553a28bc607149a1178fe1a95",
   "entries": {
     "ui.auto.d01f6c691e27": {
       "source": "%s is active, but not currently used by the game\nPlease enter the game",
@@ -303,18 +303,6 @@
       "source_hash": "0286249762f7c94349cdc0ba3bb2255baf9a80036e2193ead1d77696f888582f",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 366,
-          "callee": "c-string-array",
-          "arg": 0
-        },
-        {
-          "file": "OptiScaler/menu/menu_common.cpp",
-          "line": 3203,
-          "callee": "c-string-array",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5490,
           "callee": "container:std::vector<MenuOption",
@@ -328,8 +316,26 @@
         },
         {
           "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7257,
+          "callee": "assignment:selectedAF",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
           "line": 7260,
           "callee": "ImGui::Selectable",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7507,
+          "callee": "assignment:autoText",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 366,
+          "callee": "c-string-array",
           "arg": 0
         }
       ],
@@ -494,6 +500,12 @@
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 7542,
           "callee": "ImGui::Button",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7755,
+          "callee": "ImGui::CalcTextSize",
           "arg": 0
         },
         {
@@ -1510,6 +1522,12 @@
           "line": 3550,
           "callee": "ImGui::SeparatorText",
           "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7325,
+          "callee": "Keybind",
+          "arg": 0
         }
       ],
       "obsolete": false,
@@ -2193,6 +2211,12 @@
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5550,
           "callee": "PopulateCombo",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6340,
+          "callee": "AddResourceBarrier",
           "arg": 0
         }
       ],
@@ -3019,16 +3043,42 @@
     "ui.auto.8fbf9c7d0bf5": {
       "source": "Unbound",
       "source_hash": "6c9fa4e7961ea18064615efdabb4ea377a35f348b4c70853cc347492749ac73a",
-      "occurrences": [],
-      "obsolete": true,
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 389,
+          "callee": "menu:display-return",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
       "previous_sources": [],
       "bootstrap": true
     },
     "ui.auto.bc7819b34ff8": {
       "source": "Unknown",
       "source_hash": "b764cdc0eab7137467211272fa539f1260d1bf2e71bcf6ff3bdc960f5c16aa14",
-      "occurrences": [],
-      "obsolete": true,
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 422,
+          "callee": "menu:display-return",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 845,
+          "callee": "assignment:preview",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5478,
+          "callee": "menu:display-return",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
       "previous_sources": [],
       "bootstrap": true
     },
@@ -3180,6 +3230,12 @@
       "source": "Use Value",
       "source_hash": "4f351d39ea67797ae536d4edcdc404af60c23e65c6219fe079c5202ebbc2c034",
       "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7754,
+          "callee": "ImGui::CalcTextSize",
+          "arg": 0
+        },
         {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 7761,
@@ -3919,8 +3975,15 @@
     "ui.auto.7aeee1096f9b": {
       "source": "Only FSR1 and Bicubic are supported when Ratio is below 1.0.",
       "source_hash": "de864898f915add738b6d717efc85bb7b012272e0663735f146d42898391facd",
-      "occurrences": [],
-      "obsolete": true,
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5971,
+          "callee": "assignment:disabledReason",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
       "previous_sources": [],
       "bootstrap": true
     },
@@ -5858,30 +5921,6 @@
       "source_hash": "f684c73cba75b2ba0b6833f62a8fa8af6b8a2d3711b775d52596105f4917e38d",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
-          "line": 26,
-          "callee": "ImGui::TextWrapped",
-          "arg": 0
-        },
-        {
-          "file": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
-          "line": 32,
-          "callee": "ImGui::TextWrapped",
-          "arg": 0
-        },
-        {
-          "file": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
-          "line": 69,
-          "callee": "ImGui::TextWrapped",
-          "arg": 0
-        },
-        {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 90,
-          "callee": "ImGui::TextWrapped",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 871,
           "callee": "ImGui::SetTooltip",
@@ -5902,6 +5941,30 @@
         {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 6268,
+          "callee": "ImGui::TextWrapped",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
+          "line": 26,
+          "callee": "ImGui::TextWrapped",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
+          "line": 32,
+          "callee": "ImGui::TextWrapped",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
+          "line": 69,
+          "callee": "ImGui::TextWrapped",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 90,
           "callee": "ImGui::TextWrapped",
           "arg": 0
         }
@@ -6982,6 +7045,18 @@
           "line": 2956,
           "callee": "ImGui::Button",
           "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3630,
+          "callee": "assignment:currentIntCountStr",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3644,
+          "callee": "assignment:modeStr",
+          "arg": 0
         }
       ],
       "obsolete": false,
@@ -7205,6 +7280,12 @@
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 2935,
           "callee": "ImGui::Button",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6337,
+          "callee": "AddResourceBarrier",
           "arg": 0
         }
       ],
@@ -7532,7 +7613,7 @@
         {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 3436,
-          "callee": "assignment:.tooltip",
+          "callee": "assignment:tooltip",
           "arg": 0
         }
       ],
@@ -7559,8 +7640,26 @@
       "occurrences": [
         {
           "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3354,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3419,
+          "callee": "container:outputOptions =",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
           "line": 3523,
           "callee": "assignment:.label",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5302,
+          "callee": "assignment:currentMethod",
           "arg": 0
         }
       ],
@@ -8696,8 +8795,15 @@
     "ui.auto.4c5944890266": {
       "source": "Always track resources, might cause performance issues\n, but also might fix HUDFix related crashes!",
       "source_hash": "620a8c66523f2b7192531ce426b84a0f1c5408e5f2a55dd46f7cf5dc18ed41b8",
-      "occurrences": [],
-      "obsolete": true,
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 4677,
+          "callee": "ShowHelpMarker:conditional",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
       "previous_sources": []
     },
     "ui.auto.9f298520a655": {
@@ -9994,6 +10100,12 @@
       "occurrences": [
         {
           "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5304,
+          "callee": "assignment:currentMethod",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5491,
           "callee": "container:std::vector<MenuOption",
           "arg": 0
@@ -10012,6 +10124,12 @@
       "source": "XeLL",
       "source_hash": "c0e4cab4d8747c4bb909f6e035d6fa57e9f7968885e2e36299f8e42f0eec9ea7",
       "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5296,
+          "callee": "assignment:currentMethod",
+          "arg": 0
+        },
         {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5492,
@@ -10046,6 +10164,12 @@
       "source": "LatencyFlex",
       "source_hash": "ef58db2c5501e29d53c08687f09f44beeb10e064ae9787b3df5389703b7944ea",
       "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5294,
+          "callee": "assignment:currentMethod",
+          "arg": 0
+        },
         {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5498,
@@ -10701,15 +10825,15 @@
       "source_hash": "b3290cbc23e03f4af8bf9212d3c6652e81400bbd7161a6936da77fb41ffd2d7a",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 166,
-          "callee": "c-string-array",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5951,
           "callee": "container:std::vector<MenuOption",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 166,
+          "callee": "c-string-array",
           "arg": 0
         }
       ],
@@ -10735,15 +10859,15 @@
       "source_hash": "d64f696cc3e423a3ca30562e3360b2c0ef98fe15b2fede9ccbda73ae46eb219e",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 166,
-          "callee": "c-string-array",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5953,
           "callee": "container:std::vector<MenuOption",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 166,
+          "callee": "c-string-array",
           "arg": 0
         }
       ],
@@ -10769,15 +10893,15 @@
       "source_hash": "e817551fdce462530f3a943bbce204200a5032ad126f4c5acab904c269a13cc4",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 166,
-          "callee": "c-string-array",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5955,
           "callee": "container:std::vector<MenuOption",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 166,
+          "callee": "c-string-array",
           "arg": 0
         }
       ],
@@ -10803,15 +10927,15 @@
       "source_hash": "4143056699ee8b7e5bcf938cc2825421098160dca2426485f072c2514e7f3752",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 166,
-          "callee": "c-string-array",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5957,
           "callee": "container:std::vector<MenuOption",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 166,
+          "callee": "c-string-array",
           "arg": 0
         }
       ],
@@ -10837,15 +10961,15 @@
       "source_hash": "9feb40edb86bc9d0ce4c0c54f783d6879560aa4ee2c9832a1686cf3d4830144b",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 167,
-          "callee": "c-string-array",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5959,
           "callee": "container:std::vector<MenuOption",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 167,
+          "callee": "c-string-array",
           "arg": 0
         }
       ],
@@ -10871,15 +10995,15 @@
       "source_hash": "6de2fa3781854eb3b9dd03c011ce30a2113aba42efdf44b0a42c073a4ba22ca1",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 167,
-          "callee": "c-string-array",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5961,
           "callee": "container:std::vector<MenuOption",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 167,
+          "callee": "c-string-array",
           "arg": 0
         }
       ],
@@ -10905,15 +11029,15 @@
       "source_hash": "592782aa7dcbfa25aebd0bb6a25197235471bb860e8761118132aa0b892a0a28",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 167,
-          "callee": "c-string-array",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5963,
           "callee": "container:std::vector<MenuOption",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 167,
+          "callee": "c-string-array",
           "arg": 0
         }
       ],
@@ -10939,15 +11063,15 @@
       "source_hash": "e7b0c01604266fd889ba808bb54be0932fabdbae6c8347ed940b81c0a6a89e66",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 167,
-          "callee": "c-string-array",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 5965,
           "callee": "container:std::vector<MenuOption",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 167,
+          "callee": "c-string-array",
           "arg": 0
         }
       ],
@@ -11669,6 +11793,12 @@
           "line": 6892,
           "callee": "ScopedCollapsingHeader",
           "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7323,
+          "callee": "Keybind",
+          "arg": 0
         }
       ],
       "obsolete": false,
@@ -12251,15 +12381,15 @@
       "source_hash": "daee7606b339f3c339076fe2c9f372a3ff40c8ee896005d829c7481b64ca5303",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
-          "line": 35,
-          "callee": "ImGui::SmallButton",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 7202,
           "callee": "ImGui::Button",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 35,
+          "callee": "ImGui::SmallButton",
           "arg": 0
         }
       ],
@@ -12579,7 +12709,7 @@
         {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 7507,
-          "callee": "StrFmt",
+          "callee": "assignment:autoText",
           "arg": 0
         }
       ],
@@ -12675,15 +12805,15 @@
       "source_hash": "e2212ef3f7eb4de4f3cf4e7f536eac95bbf158e33f3f897cb2c1d2f23a1a3a05",
       "occurrences": [
         {
-          "file": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
-          "line": 141,
-          "callee": "ScopedCollapsingHeader",
-          "arg": 0
-        },
-        {
           "file": "OptiScaler/menu/menu_common.cpp",
           "line": 1519,
           "callee": ".setTitle",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
+          "line": 141,
+          "callee": "ScopedCollapsingHeader",
           "arg": 0
         }
       ],
@@ -13937,6 +14067,42 @@
       "source_hash": "ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1",
       "occurrences": [
         {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 1520,
+          "callee": ".setContent:conditional",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2536,
+          "callee": "assignment:spoofingText",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2554,
+          "callee": "assignment:spoofingText",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2582,
+          "callee": "assignment:spoofingText",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3632,
+          "callee": "assignment:currentIntCountStr",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3646,
+          "callee": "assignment:modeStr",
+          "arg": 0
+        },
+        {
           "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
           "line": 460,
           "callee": "c-string-array",
@@ -13946,12 +14112,6 @@
           "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
           "line": 487,
           "callee": "c-string-array",
-          "arg": 0
-        },
-        {
-          "file": "OptiScaler/menu/menu_common.cpp",
-          "line": 1520,
-          "callee": ".setContent:conditional",
           "arg": 0
         }
       ],
@@ -15406,29 +15566,15 @@
     "ui.auto.af7293504996": {
       "source": "Retarget",
       "source_hash": "e6c0d040b8f863294d21f03dfd6a272c544fbf536bf5d41ac07fbc0c3f05240f",
-      "occurrences": [
-        {
-          "file": "OptiScaler/menu/menu_common.cpp",
-          "line": 3203,
-          "callee": "c-string-array",
-          "arg": 0
-        }
-      ],
-      "obsolete": false,
+      "occurrences": [],
+      "obsolete": true,
       "previous_sources": []
     },
     "ui.auto.77251bbc9d5e": {
       "source": "Ptx",
       "source_hash": "ec18e3e1e80dfc7ddb47fe2edba2b17c0e9fdb9d8892860ee0b4ea4dc0b02be2",
-      "occurrences": [
-        {
-          "file": "OptiScaler/menu/menu_common.cpp",
-          "line": 3203,
-          "callee": "c-string-array",
-          "arg": 0
-        }
-      ],
-      "obsolete": false,
+      "occurrences": [],
+      "obsolete": true,
       "previous_sources": []
     },
     "ui.auto.83d4c9653fe4": {
@@ -17298,6 +17444,24 @@
           "line": 1520,
           "callee": ".setContent:conditional",
           "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2536,
+          "callee": "assignment:spoofingText",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2554,
+          "callee": "assignment:spoofingText",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2578,
+          "callee": "assignment:spoofingText",
+          "arg": 0
         }
       ],
       "obsolete": false,
@@ -17424,6 +17588,12 @@
       "source_hash": "4ddf7f344713aa0787bffa255dbe8f457b51f6340b81414e05e849a32e149c01",
       "occurrences": [
         {
+          "file": "OptiScaler/inputs/NVNGX_DLSS_Dx12.cpp",
+          "line": 1053,
+          "callee": "ImGuiToast:content",
+          "arg": 2
+        },
+        {
           "file": "OptiScaler/upscalers/FeatureProvider_Vk.cpp",
           "line": 220,
           "callee": "ImGuiToast:content",
@@ -17438,12 +17608,6 @@
         {
           "file": "OptiScaler/upscalers/FeatureProvider_Dx12.cpp",
           "line": 208,
-          "callee": "ImGuiToast:content",
-          "arg": 2
-        },
-        {
-          "file": "OptiScaler/inputs/NVNGX_DLSS_Dx12.cpp",
-          "line": 1053,
           "callee": "ImGuiToast:content",
           "arg": 2
         }
@@ -17470,6 +17634,12 @@
       "source_hash": "b56065ec389295dd66a8793b9e8ffe23010f6918996c5de5867a6a5eb0c6cd3e",
       "occurrences": [
         {
+          "file": "OptiScaler/inputs/NVNGX_DLSS_Vk.cpp",
+          "line": 1077,
+          "callee": "ImGuiToast:content",
+          "arg": 2
+        },
+        {
           "file": "OptiScaler/inputs/NVNGX_DLSS_Dx12.cpp",
           "line": 1084,
           "callee": "ImGuiToast:content",
@@ -17478,12 +17648,6 @@
         {
           "file": "OptiScaler/inputs/NVNGX_DLSS_Dx11.cpp",
           "line": 833,
-          "callee": "ImGuiToast:content",
-          "arg": 2
-        },
-        {
-          "file": "OptiScaler/inputs/NVNGX_DLSS_Vk.cpp",
-          "line": 1077,
           "callee": "ImGuiToast:content",
           "arg": 2
         }
@@ -17524,14 +17688,14 @@
       "source_hash": "8137ed6de522f8d13e0efa13496d9f086d09ef2c0e83cb117e9b88481687a776",
       "occurrences": [
         {
-          "file": "OptiScaler/upscalers/xess/XeSSFeature.cpp",
-          "line": 24,
+          "file": "OptiScaler/upscalers/xess/XeSSFeature_Vk.cpp",
+          "line": 73,
           "callee": "ImGuiToast:content",
           "arg": 2
         },
         {
-          "file": "OptiScaler/upscalers/xess/XeSSFeature_Vk.cpp",
-          "line": 73,
+          "file": "OptiScaler/upscalers/xess/XeSSFeature.cpp",
+          "line": 24,
           "callee": "ImGuiToast:content",
           "arg": 2
         }
@@ -17544,14 +17708,14 @@
       "source_hash": "7304a1c7fde13ea43eb2554a6f5c45230f85ebdc4ff55b34ad1587ee89bfd075",
       "occurrences": [
         {
-          "file": "OptiScaler/upscalers/xess/XeSSFeature.cpp",
-          "line": 49,
+          "file": "OptiScaler/upscalers/xess/XeSSFeature_Dx11.cpp",
+          "line": 75,
           "callee": "nested:std::format",
           "arg": 0
         },
         {
-          "file": "OptiScaler/upscalers/xess/XeSSFeature_Dx11.cpp",
-          "line": 75,
+          "file": "OptiScaler/upscalers/xess/XeSSFeature.cpp",
+          "line": 49,
           "callee": "nested:std::format",
           "arg": 0
         }
@@ -17600,6 +17764,1340 @@
           "line": 155,
           "callee": "ImGuiToast:content",
           "arg": 2
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.eb93476451f0": {
+      "source": " ({} Doesn't support more than {}x)",
+      "source_hash": "a33312e6ae1fc4f29b8d94bd94873dabc78f0a4bd68c9b33293438bd21873f9e",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 1985,
+          "callee": "nested:std::format",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.94fb307d654e": {
+      "source": " ({} off)",
+      "source_hash": "c06a766e1b89bfb4a635c8b9d268ed7153c2f1305d3719952989e87ea03e5a55",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 1988,
+          "callee": "nested:std::format",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.8e34943c353e": {
+      "source": "Simulation",
+      "source_hash": "45314e97b0c26a862b5411d0a943d801583e13bb5d104382ed7a2f4773969e66",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2240,
+          "callee": "drawTiming",
+          "arg": 1
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2294,
+          "callee": "drawTiming",
+          "arg": 1
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.154da6d4dc1b": {
+      "source": "RenderSubmit",
+      "source_hash": "2b4713d34f5b385f50b2b2760b9247b7c17ea8d3d3af6d3f21a8ab6205dac897",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2241,
+          "callee": "drawTiming",
+          "arg": 1
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2295,
+          "callee": "drawTiming",
+          "arg": 1
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.4e9f7a31eef4": {
+      "source": "Present",
+      "source_hash": "43f9b89c0b9d22d8110ead813ea3949f20592a8bfc3c777d2d49e64da3b0cc9b",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2242,
+          "callee": "drawTiming",
+          "arg": 1
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2296,
+          "callee": "drawTiming",
+          "arg": 1
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.b5c7d8b545ea": {
+      "source": "Driver",
+      "source_hash": "9fe4c68ec20dda7c6b1d3f760e5e6af6b9802897cd59f084b99c68b2ac01574c",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2243,
+          "callee": "drawTiming",
+          "arg": 1
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2297,
+          "callee": "drawTiming",
+          "arg": 1
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.89422a4b6271": {
+      "source": "RenderQueue",
+      "source_hash": "95e7d02c935d0d1ea495654ee431e85f1ab74c12ffd032f0b3deb84708faf729",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2244,
+          "callee": "drawTiming",
+          "arg": 1
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2298,
+          "callee": "drawTiming",
+          "arg": 1
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.e018cfb511ee": {
+      "source": "GpuRender",
+      "source_hash": "4880e7e873e86537817fcdc3669974e2d0efea25533a235aba02b5dbcb889fdf",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2245,
+          "callee": "drawTiming",
+          "arg": 1
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2299,
+          "callee": "drawTiming",
+          "arg": 1
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.3cf95181221a": {
+      "source": "%.2f",
+      "source_hash": "23476dd8830dd75977ce4064f0c9da217df4b50d3c6eeb2a2f7ae8bf770c806d",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2977,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3901,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 4132,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5783,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5819,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5827,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6014,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6155,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6937,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7734,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 246,
+          "callee": "ImGui::SliderFloat",
+          "arg": 4
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.339567ab11a3": {
+      "source": "%.3f",
+      "source_hash": "0e29a872795a929957702ca02a02eb31ad56eea9cc691ffb18cef6e6db71b294",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2988,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2996,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3004,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3016,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5810,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5880,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5887,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5891,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5895,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5899,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5903,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5907,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.37ee1fb5481f": {
+      "source": "Override Preset",
+      "source_hash": "9cea63393766c4e811ef3671778ad1ce5ec06c83888b03ae5f176db1329e0dc8",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3080,
+          "callee": "AddDLSSDRenderPreset",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3108,
+          "callee": "AddDLSSRenderPreset",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.3120d76cf371": {
+      "source": "DLAA Preset",
+      "source_hash": "ee72ea1915db8ac7624bf2a72b116b7c4c4a952657ad57707753f937f68b3dc5",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3157,
+          "callee": "AddDLSSDRenderPreset",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3166,
+          "callee": "AddDLSSRenderPreset",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.43891b35a99a": {
+      "source": "UltraQ Preset",
+      "source_hash": "ce50022e89a971ccc7bd43b2d994aa5398ee211bc342efc6fe593fa8eeab782b",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3158,
+          "callee": "AddDLSSDRenderPreset",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3167,
+          "callee": "AddDLSSRenderPreset",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.65f498cfe552": {
+      "source": "Quality Preset",
+      "source_hash": "d730f56026c68ded1f1f683046f1699b59290449b0a4c4c2295047c02eab053d",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3159,
+          "callee": "AddDLSSDRenderPreset",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3168,
+          "callee": "AddDLSSRenderPreset",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.84c337b236c3": {
+      "source": "Balanced Preset",
+      "source_hash": "5f72a283af002d13d89765730edf93894f84c08cdfaf87802636c64e4eced1ad",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3160,
+          "callee": "AddDLSSDRenderPreset",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3169,
+          "callee": "AddDLSSRenderPreset",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.07e724ff00bd": {
+      "source": "Perf Preset",
+      "source_hash": "d29093df1feb489ad8ab4e38ca55053db469c86ebffa1947eda9d6ad17e58257",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3161,
+          "callee": "AddDLSSDRenderPreset",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3170,
+          "callee": "AddDLSSRenderPreset",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.a27c5ab1f230": {
+      "source": "UltraP Preset",
+      "source_hash": "a8a89d27d3c7101b8db06a559d918de1be86e9dd2fc52192842258fc45032589",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3162,
+          "callee": "AddDLSSDRenderPreset",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3171,
+          "callee": "AddDLSSRenderPreset",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.c8011bfa6ef6": {
+      "source": "Above 2X, every generated frame can land at the midpoint between two real frames, so 3X/4X\nshows more frames but no smoother motion. This gives each its own time.\nAuto / Reuse Blackwell kernel: uses the Blackwell interpolation kernel the DLSSG module\nalready carries. This is the default.\nRewrite blend weight: edits the Ada kernel's PTX instead. It only works on DLSSG builds\nit recognises. Try it only if 3X/4X motion is not smoother.\nini: [DLSSG] AdaTemporalFix. Save Settings and restart to apply.",
+      "source_hash": "1cb16022b87af3eaeec7489abfa37e8f1c6a97de3db3d44ce729a4fed515ebec",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3206,
+          "callee": "showHelp",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.e12600732e6e": {
+      "source": "Asking for more than one generated frame while hardware flip metering is on can freeze the picture.\nThis edits NVIDIA's Streamline DLSS-G plugin in memory, when it loads, so that it paces in\nsoftware instead. It refuses unless the plugin's code is of the shape it recognises.\nUse it only if 3X or more freezes. [NvApi] DisableFlipMetering=true (ini only) is milder; try\nthat first.\nini: [DLSSG] AdaFlipMeteringPatch. Save Settings and restart to apply.",
+      "source_hash": "8887aa911eeee6bef214ebf84511b73a1794e95d6da5b11e320a104cb25107e2",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3243,
+          "callee": "showHelp",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.1c9306cd791f": {
+      "source": "OptiFG (Upscaler)",
+      "source_hash": "e8d691a8b21638b8b9e90728c2509d55ad07821e0749d662784e4ef2eee3a922",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3355,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.cff7a591518d": {
+      "source": "Upscaler must be enabled\n\nCan be used with any FG Output, but might be imperfect with some\nTo prevent UI glitching, HUDfix required",
+      "source_hash": "8536ba96d88fb131ac3f4a423ffd237a178e759ca4e757db62d9c567ce0c0ea9",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3356,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.87149bf80417": {
+      "source": "DLSSG via Streamline",
+      "source_hash": "6d897aa8e4d8a73cd3b23853b8f900efeb6610979d76e79f7dc3c5356be6b929",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3357,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.6d2fea459e8d": {
+      "source": "Can be used with any FG Output\n\nRequires enabling DLSS-FG in game settings\nSupports HUDless out of the box\n\nLimited to games that use Streamline",
+      "source_hash": "53f63aa1fcabacc565b5e797e9fb959c26d266174473a2fcb840056fdd5304e1",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3358,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.8909616dbfd7": {
+      "source": "DLSSG via Nvngx",
+      "source_hash": "dd766f84885610885954c40893492ff714b0f299e63ea3b610236b71e468d83f",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3359,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.614d7af28e90": {
+      "source": "Limited to variants of FSR FG\n\nRequires enabling DLSS-FG in game settings\nSupports HUDless out of the box\nUses Streamline swapchain for pacing",
+      "source_hash": "13047e7bdaa6dbabbd0f848c607fa54f95e55ae48fbe63822bccd75b9fe6ad3a",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3360,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.eb3bfe56255f": {
+      "source": "FSR 3.1 FG",
+      "source_hash": "ac913f7ac5c8ba74d4833bc0bb9de0611d32ec0b7c12d6d24dda31cdc715cdbb",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3361,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.521fdb316d6c": {
+      "source": "Can be used with any FG Output\n\nRequires enabling FSR-FG in game settings\nSupports HUDless out of the box",
+      "source_hash": "8d99d960510b58c5be0ae28eca332eeab81481aeff2cc69d587d91540c4e6681",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3362,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3364,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.bb451b06bba4": {
+      "source": "FSR 3.0 FG",
+      "source_hash": "99851a2481bad9ee51e62c9b97d72557e4c7a369e34bb29076f701e96137752c",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3363,
+          "callee": "container:inputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.936c676a8416": {
+      "source": "FSR FG",
+      "source_hash": "1564475c50b22306b0f530a0057fdca4e39bdeec0946105589f219ffdf03d8dd",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3420,
+          "callee": "container:outputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.69ee8643e0b4": {
+      "source": "FSR3/4-FG, RDNA4 autoupgrades to FSR4-FG\n\nFSR4-FG sometimes better/worse than XeFG",
+      "source_hash": "9e95299cbe456e5bf2739bd6949277fe2b91591ce11fed3cf075cbd573ebb65c",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3420,
+          "callee": "container:outputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.9b677f7cc165": {
+      "source": "DLSSG output\nCan be used in conjuction with Nukem's for example",
+      "source_hash": "5a63463a85ebbd23879acc83f2e91daa38bae6f8a9f6d1cdd7d4b1e0e1545380",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3421,
+          "callee": "container:outputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.f7decf4a0a09": {
+      "source": "XeFG - heaviest, but best universal FG\n\nXeFG 3 overall deals best with HUD\n\nEnable UI Composition if HUD ghosting",
+      "source_hash": "f9b323c1517e2a477ee700857b0fb15a52515e0bf230bd81a63d629195680a8f",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3422,
+          "callee": "container:outputOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.5273b49a8e1b": {
+      "source": "None (Real DLSSG)",
+      "source_hash": "c21078b5f5efa98f50a56d848a8977ded2a361003afd9c8f5b02cd12d325af62",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3491,
+          "callee": "container:nvngxOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.8c2c4b3c4e60": {
+      "source": "Real DLSSG, For RTX 40xx and above",
+      "source_hash": "d68b85ffbeb6ad7622f45fbca07dcb9b0949ab8db6019263ade6a14ea1e973af",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3491,
+          "callee": "container:nvngxOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.0183de320a81": {
+      "source": "Nukem's",
+      "source_hash": "cba21e52089ffb97d675bb240a75d9949dff04e33ee0c35ce58a14b5a421fda7",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3492,
+          "callee": "container:nvngxOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.0ecf2b250d87": {
+      "source": "FSR 3 FG",
+      "source_hash": "f28b7b8f1fc9c1ce3b54c188eae2c711fb833e6fa8f80a2d4e8a191232ce3fbb",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3492,
+          "callee": "container:nvngxOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.f601466a9d7e": {
+      "source": "Enabler",
+      "source_hash": "966318b8383bb496e6878035fd40f8b2e96a331a6ca82a71a53f6f2d3b074b9b",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3493,
+          "callee": "container:nvngxOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.189b08bbce61": {
+      "source": "FSR 3 MFG mod",
+      "source_hash": "0453649fc4edbaa21dd747d7c0a342a601b422792624f499e4ab284cf6f6ac7a",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3493,
+          "callee": "container:nvngxOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.1b9ee8be7d56": {
+      "source": "FSR 3/4 FG",
+      "source_hash": "807d272601ad8d38ad1ab872eb743648cb4103b73430ae806a547bdaf1287e98",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3494,
+          "callee": "container:nvngxOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.e20548b39c76": {
+      "source": "FSR 3/4 FG using the FFX upgrade\n\nPartially based on Nukems, uses SL swapchain\nPossibly better performance and frame pacing compared to FSR-FG output",
+      "source_hash": "aa5beed352ad9e38788f1598d2a61ca03838a50f700152d79db763f165f5973d",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3494,
+          "callee": "container:nvngxOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.42a870de562d": {
+      "source": "FFX + Enabler",
+      "source_hash": "01787e96f82bfd5a82821d62c71299fd02dd1da21c6d4e2db5f8f939f6731d60",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3497,
+          "callee": "container:nvngxOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.2d86b698450c": {
+      "source": "Use if FSR4-FG is supported, otherwise stick to Enabler\n\nFFX used for the middle fake frame, Enabler for the rest\n\n2x - FFX\n3x - Enabler\n4x - FFX + Enabler\n5x - Enabler\n6x - FFX + Enabler\n\nDue to pacing, only odd number of fake frames are able to use FFX",
+      "source_hash": "b5dba2b231c77fec39bb604b6ab0f6fcd44408de270fcf09c7199bb19ea1089e",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3497,
+          "callee": "container:nvngxOptions =",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.6e804fa3a3b1": {
+      "source": "%.0f",
+      "source_hash": "63f74afd08c99263f169c259944250970e75ad6a21066f00ae53bd1596357ba9",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3697,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 4467,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5347,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.16b5d7df20f6": {
+      "source": "%.1f",
+      "source_hash": "92b69c9ce0b71ab61cfde91a99f232f39ed03c3201d75a1fc35b32eab2c53945",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5224,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5231,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5243,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5248,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5733,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5755,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.c3f7e9501822": {
+      "source": "FSR Anti-Lag 2.0",
+      "source_hash": "c5128f27f4c397e414b1624488521c43cec62e9fe25124a9db824067d25bd106",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5292,
+          "callee": "assignment:currentMethod",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.c64e7f3d0810": {
+      "source": "Vulkan AntiLag",
+      "source_hash": "546f8d729800d605f8c534c588bea5840a8b1dac5c7f2bf066c0a6d271fb5302",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5298,
+          "callee": "assignment:currentMethod",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.898b3534228a": {
+      "source": "Game's XeLL",
+      "source_hash": "d1c460f123728a05e8b1f8c84e7f30a1b1123529eee8b81bc056e720c8998438",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5316,
+          "callee": "assignment:currentMethod",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.b4a100ebc4c1": {
+      "source": "Fallback",
+      "source_hash": "325e84939c6410fa2e09372b2b49328fdf22136efbd5ca1d6746667edfb92abc",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5318,
+          "callee": "assignment:currentMethod",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.a1d1ef6c2d70": {
+      "source": "%.4f",
+      "source_hash": "0331999295e38c29207cff202dcabd4ea3de7ad1033da5bde7e8fbfce47823cd",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5723,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5745,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.468f2fd4442a": {
+      "source": "%.1f%% of screen",
+      "source_hash": "ee53e10566f34825d3313160700a6e7338906611ff79bd7574d8bfa41740683c",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6198,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.f8438dc1e8e6": {
+      "source": "%.2f%% of screen",
+      "source_hash": "6a7441e2dcf46c955ff1d2e726ff28a1c1cb17073d1a5c3dfe837189c2b1c259",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6206,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.e24d9d89afc2": {
+      "source": "%.1f%%",
+      "source_hash": "7f0048e4ab893dabcadd823647ef01e2aa4a64ef9eea527a72361f27a9ef78d9",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6216,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6220,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+          "line": 101,
+          "callee": "ImGui::SliderFloat",
+          "arg": 4
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.dc0773a0f05f": {
+      "source": "%.0f px",
+      "source_hash": "66bb41a51bd97a4d00061022de493b94a0cb209e731329d7f4c40b87603bdd1c",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6241,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6245,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.1d0c8304baed": {
+      "source": "Color",
+      "source_hash": "6b73191a0a4b67420e61d51c9f207c35277eaf18fbbf5beb52a320a23fe09653",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6335,
+          "callee": "AddResourceBarrier",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.df0e298e3562": {
+      "source": "Depth",
+      "source_hash": "f1dbc33978a95b952b19bfc0da8f928e8e3958930810988de2f6e4bd8b27ce01",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6336,
+          "callee": "AddResourceBarrier",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.862ee3b17a82": {
+      "source": "Exposure",
+      "source_hash": "cc5454a4b7ce211370dcd2aa0ae58d6b564eee7940b42de516d05f5b269c414b",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6338,
+          "callee": "AddResourceBarrier",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.8aadf1657da5": {
+      "source": "Mask",
+      "source_hash": "e368929abd3614e92ad17e56175b67d1f6ba94aca92ab43b7f16f31764ff7447",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6339,
+          "callee": "AddResourceBarrier",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.9f2f65e089b7": {
+      "source": "Profile saved.",
+      "source_hash": "c1632eafd4468cab3df4f295036e771d5c24441c4971f26993a28972006284b1",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6423,
+          "callee": "assignment:message",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.ac78013aea28": {
+      "source": "Could not save profile.",
+      "source_hash": "defe8bab5ce097c40bf02160342743e21b0b06033ac5e7037abf6c8f2346f200",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6423,
+          "callee": "assignment:message",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.f4cc5ee75261": {
+      "source": "Choose a saved profile",
+      "source_hash": "fa1619135c92e337c8233e17634cb43772acd048a77c91ad006a128a6c78ff88",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6425,
+          "callee": "ImGui::BeginCombo",
+          "arg": 1
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.f0a8c4d668e1": {
+      "source": "Profile loaded.",
+      "source_hash": "a327964fec5887f05dd2c00f112adf4bf6eef547860b6c2e7fb4e7a71bdc33b8",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6429,
+          "callee": "assignment:message",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.89e52335b693": {
+      "source": "Could not load profile.",
+      "source_hash": "c8e595980f81f4d3db973dbf20fc4b6ef4a10b62e640d19b6f44ac49fdc17bea",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 6430,
+          "callee": "assignment:message",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.c4bd26a718fc": {
+      "source": "%.6f",
+      "source_hash": "6772b9b20015ca6596057d55f0f406bcd124c9163e85bee6a65b1cae2fcc59f0",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7136,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7743,
+          "callee": "ImGui::SliderFloat:scoped-literal",
+          "arg": 4
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.57f5f5efbc59": {
+      "source": "Menu",
+      "source_hash": "99af6606ff9d6cd5154d4d4e9c21e325086d3e904677cdb41d363c8a3480f862",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7322,
+          "callee": "Keybind",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.6c31f0812b8a": {
+      "source": "FPS Overlay Cycle",
+      "source_hash": "d991c22962b414ff90b5ae44bfdedabb7f9decf0cd03bd16704c60cca2a8141f",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7324,
+          "callee": "Keybind",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.aef624f621f3": {
+      "source": "Neural Rendering",
+      "source_hash": "24540356da42debe2b7e11f4b3e899e6827323824bba19a558fb2959af25291e",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7326,
+          "callee": "Keybind",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.56a8f43337be": {
+      "source": "Open Wiki (?)",
+      "source_hash": "668cc0d362a9d1b3091db966c3c7717551a07ed59e63dbe2bc5bfce6dbfcf54d",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 7561,
+          "callee": "ImGui::CalcTextSize",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.439ac6327d9e": {
+      "source": " or ",
+      "source_hash": "e1a3e78cb5c8858631bf81f94369a0be3fd2aebb9e852e66368b381c8feef91f",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2428,
+          "callee": "menu:join",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.15a207d82214": {
+      "source": "On + Ext",
+      "source_hash": "2fb105e383fc68740cc8fb9b9e66bb84558126ff0b715bd9cf6e134238fe8b5d",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2576,
+          "callee": "assignment:spoofingText",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.47715efd55f8": {
+      "source": "Just Ext",
+      "source_hash": "7c0c5a7d0bb5be653c4eaf3a55d452d0927333152b4115e640c41eefa1ea98d2",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 2580,
+          "callee": "assignment:spoofingText",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.c032adc1ff62": {
+      "source": "X",
+      "source_hash": "4b68ab3847feda7d6c62c1fbcbeebfa35eab7351ed5e78f4ddadea5df64b8015",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3634,
+          "callee": "assignment:currentIntCountStr",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 3648,
+          "callee": "assignment:modeStr",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 4263,
+          "callee": "assignment:currentIntCountStr",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 4271,
+          "callee": "assignment:modeStr",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 4429,
+          "callee": "assignment:currentIntCountStr",
+          "arg": 0
+        },
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 4437,
+          "callee": "assignment:modeStr",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.0ece3995063b": {
+      "source": "D3D12 only; not applicable to DX11.",
+      "source_hash": "2afca8b9c113716c5689a33d11cde58cc783f8135684c78f95d3c5dc374b915d",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 4676,
+          "callee": "ShowHelpMarker:conditional",
+          "arg": 0
+        }
+      ],
+      "obsolete": false,
+      "previous_sources": []
+    },
+    "ui.auto.f6ce7b7762e1": {
+      "source": " (inactive)",
+      "source_hash": "04fb4ea05719cfc365f0f0f8b784f3abdd49e6912aeb5a910fdf4ff6e61b9e45",
+      "occurrences": [
+        {
+          "file": "OptiScaler/menu/menu_common.cpp",
+          "line": 5328,
+          "callee": "menu:inactive",
+          "arg": 0
         }
       ],
       "obsolete": false,

@@ -30,12 +30,12 @@
     "ImGui::CollapsingHeader": [0],
     "ImGui::Begin": [0],
     "ImGui::BeginChild": [0],
-    "ImGui::BeginCombo": [0],
+    "ImGui::BeginCombo": [0, 1],
     "ImGui::BeginListBox": [0],
     "ImGui::BeginTabItem": [0],
     "ImGui::BeginMenu": [0],
     "ImGui::MenuItem": [0],
-    "ImGui::SliderFloat": [0],
+    "ImGui::SliderFloat": [0, 4],
     "ImGui::SliderInt": [0],
     "ImGui::SliderScalar": [0],
     "ImGui::DragFloat": [0],
@@ -67,7 +67,10 @@
     "std::vector<MenuOption",
     "std::vector<MenuOption<",
     "const char* q[]",
-    "std::vector<FlagDefinition>"
+    "std::vector<FlagDefinition>",
+    "inputOptions =",
+    "outputOptions =",
+    "nvngxOptions ="
   ],
   "exclude_exact": [
     "",
@@ -158,6 +161,43 @@
       "calls": {
         "ImGui::Combo": [0, 2]
       }
+    },
+    {
+      "glob": "OptiScaler/menu/menu_common.cpp",
+      "calls": {
+        "SectionTitle": [0],
+        "AddDLSSRenderPreset": [0],
+        "AddDLSSDRenderPreset": [0],
+        "showHelp": [0],
+        "Keybind": [0],
+        "nvngxCombo": [0],
+        "RenderRatioOverrideSlider": [0],
+        "SliderUInt": [0],
+        "AddResourceBarrier": [0],
+        "scaleSlider": [0],
+        "colorEdit": [0],
+        "addBarrier": [0],
+        "flag": [0],
+        "pair": [0],
+        "row": [0],
+        "StatusFlag": [0],
+        ".Label": [0],
+        "ImGui::CalcTextSize": [0],
+        "ConfigCheckbox": [0, 2],
+        "optionCheckbox": [0, 2],
+        "L": [0, 1],
+        "drawTiming": [1],
+        "RenderRRUpscalerCombo": [2],
+        "RenderFGModeSlider": [1, 4],
+        "disable": [2]
+      }
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuPresets.cpp",
+      "calls": {
+        "PresetCombo": [0],
+        "Done": [1]
+      }
     }
   ],
   "scoped_literal_calls": [
@@ -165,6 +205,12 @@
       "glob": "OptiScaler/dlssnr/DlssNr_PipelineUi.h",
       "calls": {
         "add": 2
+      }
+    },
+    {
+      "glob": "OptiScaler/menu/menu_common.cpp",
+      "calls": {
+        "ImGui::SliderFloat": 4
       }
     }
   ],
@@ -195,6 +241,41 @@
       "names": [
         "runSuffix"
       ]
+    },
+    {
+      "glob": "OptiScaler/menu/menu_common.cpp",
+      "names": [
+        "autoText",
+        "selectedAF",
+        "message",
+        "settingsCodeStatus",
+        "saveLabel",
+        "closeLabel",
+        "selectedFont",
+        "preview",
+        "currentMethod",
+        "spoofingText",
+        "currentIntCountStr",
+        "modeStr",
+        "disabledReason",
+        "autoTooltip",
+        "tooltip",
+        "fsr3DebugViewTooltip"
+      ]
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+      "names": [
+        "unavailable",
+        "kind"
+      ]
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuOverlay.cpp",
+      "names": [
+        "onText",
+        "offText"
+      ]
     }
   ],
   "vararg_literal_calls": {
@@ -224,7 +305,11 @@
     "HelpMarker",
     "ImGui::TextWrapped",
     "ImGui::SetTooltip",
-    ".setContent"
+    ".setContent",
+    "ShowTooltip",
+    "ShowHelpMarker",
+    "ImGui::Button",
+    "ImGui::BeginCombo"
   ],
   "c_string_array_exclude_regex": [
     "^[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+$"
@@ -234,6 +319,28 @@
       "glob": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
       "calls": [
         "std::format"
+      ]
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
+      "calls": [
+        "std::format"
+      ]
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuPresets.cpp",
+      "calls": [
+        "std::format"
+      ]
+    },
+    {
+      "glob": "OptiScaler/menu/menu_common.cpp",
+      "calls": [
+        "std::format"
+      ],
+      "include": [
+        "Doesn't support more than",
+        "{} off"
       ]
     }
   ],
