@@ -1,0 +1,181 @@
+name: Publish verified PreSR CN v0.10.3.3
+"on":
+  push:
+    branches: ["release-retention/presr-2cfcb45d-v01033"]
+    paths: [".github/workflows/presr-v01033-2cfcb45d.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: presr-cn-v01033-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Night-SHANG/OptiScaler-DLSSNR-PreSR-Multipass-CN' && github.event.before == '2cfcb45da808892153d0fb53d15e70b53cd0c7f5' && !github.event.forced && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      actions: read
+      contents: write
+    env:
+      MANIFEST: '{"repo":"Night-SHANG/OptiScaler-DLSSNR-PreSR-Multipass-CN","head":"2cfcb45da808892153d0fb53d15e70b53cd0c7f5","tree":"f79ab979bd3cb73c3c025a15508e615989186937","base":"6de9e17a2c49996f2ea888d278c7f034780bd1a7","tested":"30385626dcecb2bf2705a75a8614c0be8c4eb85d","branch":"maintenance/presr-v0.10.3.3-cn-20261216","runs":[{"id":49775337811,"run_attempt":1,"workflow_id":356446909,"path":".github/workflows/build.yml"},{"id":49775337886,"run_attempt":1,"workflow_id":356446910,"path":".github/workflows/localization-check.yml"}],"artifact":{"id":16987029183,"size_in_bytes":16075591,"name":"OptiScaler-DLSSNR-PreSR-Multipass-CN","digest":"sha256:95fed76888abc927e25d2222a73d64dbabe5534550b1ec544a1c65d0e2b033fb"},"ref":"release-retention/presr-2cfcb45d-v01033","file":".github/workflows/presr-v01033-2cfcb45d.yml","packager":"de4fa26fe32ebda0909e96b05c9cc559b162c67cd127d2476436aa1c6f9743b6","tag":"cn-v0.10.3.3-aec18be1","title":"OptiScaler DLSSNR Pre-SR Multipass CN \u00b7 v0.10.3.3","upstream":"aec18be1302b45eff6f9de33b04af5935b50c2f8","project":"OptiScaler-DLSSNR-PreSR-Multipass-CN","prefix":"OptiScaler-DLSSNR-PreSR-Multipass-CN-v0.10.3.3-aec18be1302b"}'
+    steps:
+      - name: Check out the tested packaging code
+        uses: actions/checkout@v6
+        with:
+          ref: '2cfcb45da808892153d0fb53d15e70b53cd0c7f5'
+          persist-credentials: false
+          sparse-checkout: |
+            tools/package_nr.py
+            upstream.json
+          sparse-checkout-cone-mode: false
+      - name: Check PR history, workflow runs and the immutable artifact
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          P = pathlib.Path
+          m = json.loads(os.environ['MANIFEST'])
+          repo = f"/repos/{m['repo']}"
+          def require(test, detail):
+              if not test:
+                  raise SystemExit(detail)
+          def get(endpoint):
+              return json.loads(subprocess.check_output(['gh','api',repo+endpoint]))
+          def sha(path):
+              with P(path).open('rb') as f:
+                  return hashlib.file_digest(f,'sha256').hexdigest()
+          require(sha('tools/package_nr.py') == m['packager'], 'Packager changed')
+          require(os.environ['GITHUB_REF'] == 'refs/heads/' + m['ref'], 'Wrong release branch')
+          publisher = get('/commits/' + os.environ['GITHUB_SHA'])
+          require([p['sha'] for p in publisher['parents']] == [m['head']], 'Publisher parent changed')
+          require([(f['filename'],f['status']) for f in publisher['files']] == [(m['file'],'added')], 'Unexpected publisher changes')
+          pr = get('/pulls/4')
+          require(pr['state']=='open' and pr['draft'] and pr['base']['ref']=='main' and
+                  pr['base']['sha']==m['base'] and pr['head']['sha']==m['head'] and
+                  pr['head']['repo']['full_name']==m['repo'] and pr['head']['ref']==m['branch'], 'PR changed')
+          for ref in (m['head'],m['tested']):
+              require(get('/git/commits/'+ref)['tree']['sha']==m['tree'], 'Tested tree changed')
+          for item in m['runs']:
+              run = get('/actions/runs/'+str(item['id']))
+              require(run['event']=='pull_request' and run['head_sha']==m['head'] and
+                      run['head_repository']['full_name']==m['repo'] and run['head_branch']==m['branch'] and
+                      run['status']=='completed' and run['conclusion']=='success' and
+                      all(run[k]==v for k,v in item.items()), 'PR run not verified')
+          a = m['artifact']
+          ref = '/actions/artifacts/'+str(a['id'])
+          remote = get(ref)
+          require(not remote['expired'] and remote['workflow_run']['id']==m['runs'][0]['id'] and
+                  remote['workflow_run']['head_sha']==m['head'] and
+                  all(remote[k]==v for k,v in a.items()), 'Build artifact changed')
+          with open('artifact.zip','xb') as f:
+              subprocess.run(['gh','api',repo+ref+'/zip'],stdout=f,check=True)
+          require('sha256:'+sha('artifact.zip')==a['digest'] and
+                  P('artifact.zip').stat().st_size==a['size_in_bytes'], 'PR ZIP digest mismatch')
+          P('overlays').mkdir()
+          expected = {'build-metadata.json',m['prefix']+'-overlay.zip',m['prefix']+'-rtx40-mfg-overlay.zip'}
+          with zipfile.ZipFile('artifact.zip') as z:
+              for name in expected:
+                  member = 'dist/'+name
+                  require(z.namelist().count(member)==1, 'Missing or duplicate input: '+name)
+                  (P('overlays')/name).write_bytes(z.read(member))
+          print('Verified PR #4 tree, two CI runs and localized overlays.')
+      - name: Verify both official archives and assemble the full packages
+        shell: bash
+        run: |
+          python3 tools/package_nr.py assemble --source overlays --out full
+      - name: Confirm exact checked DLLs and Chinese defaults in both archives
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, zipfile
+          root = pathlib.Path("full")
+          m = json.loads((root/"build-metadata.json").read_bytes())
+          expected = {
+              "standard":"7fed837d17989989d8ada61764aa970c51a3df020d201edbffb3fe7a93d91a9e",
+              "rtx40-mfg":"49eebf5229bcdea8e0e49c7ef8723149b23913c49700d75311dff70285ffe656",
+          }
+          for item in m["packages"]:
+              with zipfile.ZipFile(root/item["package"]) as bundle:
+                  digest = hashlib.sha256(bundle.read("OptiScaler.dll")).hexdigest()
+                  if digest != expected.pop(item["variant"]):
+                      raise SystemExit("DLL mismatch")
+                  if b"Language=zh-CN" not in bundle.read("OptiScalerCN.ini").splitlines():
+                      raise SystemExit("Default language mismatch")
+                  print(item["variant"], "verified localized DLL:", digest)
+          if expected:
+              raise SystemExit("Missing package")
+          PY
+      - name: Stage new release, verify GitHub asset digests, then publish
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import hashlib, json, os, pathlib, subprocess
+          P = pathlib.Path
+          m = json.loads(os.environ['MANIFEST'])
+          repo = f"/repos/{m['repo']}"
+          def require(test, detail):
+              if not test:
+                  raise SystemExit(detail)
+          def api(endpoint, data=None, method='GET'):
+              cmd = ['gh','api',repo+endpoint]
+              if data is not None:
+                  cmd += ['--method',method,'--input','-']
+              return json.loads(subprocess.check_output(cmd,input=json.dumps(data).encode() if data else None))
+          def sha(path):
+              with path.open('rb') as f:
+                  return hashlib.file_digest(f,'sha256').hexdigest()
+          require(api('/git/ref/heads/'+m['ref'])['object']['sha']==os.environ['GITHUB_SHA'], 'Publisher changed')
+          require(api('/git/ref/heads/'+m['branch'])['object']['sha']==m['head'], 'PR head changed')
+          require(not api('/git/matching-refs/tags/'+m['tag']), 'Refuse to replace a tag')
+          for page in range(1,101):
+              releases = api(f'/releases?per_page=100&page={page}')
+              require(all(r['tag_name']!=m['tag'] for r in releases), 'Release or draft already exists')
+              if len(releases)<100:
+                  break
+          else:
+              raise SystemExit('Too many releases')
+          meta_file = P('full/build-metadata.json')
+          meta = json.loads(meta_file.read_bytes())
+          require(meta['upstream_commit']==m['upstream'] and not meta['overlay_only'] and
+                  [x['variant'] for x in meta['packages']]==['standard','rtx40-mfg'], 'Bad build metadata')
+          files = {meta_file.name:meta_file}
+          for item,suffix in zip(meta['packages'],['.zip','-rtx40-mfg.zip']):
+              name = m['prefix']+suffix
+              target = P('full')/name
+              require(item['package']==name and target.stat().st_size>900_000_000 and
+                      sha(target)==item['sha256'], 'Full package not verified: '+name)
+              files[name] = target
+          digest = {name:'sha256:'+sha(p) for name,p in files.items()}
+          notes = """对应[上游 v0.10.3.3 正式版](https://github.com/wilsjo2/OptiScaler-DLSSNR-PreSR-Multipass/releases/tag/v0.10.3.3) 的社区简体中文构建。
+
+          ### 下载
+          - 默认使用标准版。仅需 RTX 40 MFG 可选功能时选择文件名带 **-rtx40-mfg** 的版本，两个 ZIP 二选一。
+          - 两包都含同版模型资源。升级前请备份配置，替换游戏实际加载的代理 DLL，并同步更新整个 `OptiScaler/nvfp4` 文件夹。[上游安装说明](https://github.com/wilsjo2/OptiScaler-DLSSNR-PreSR-Multipass/blob/v0.10.3.3/INSTALL-DLSSNR.md)
+          - 默认简体中文。修改 `OptiScalerCN.ini` 中的 `Language=en-US` 即可恢复英文。NVIDIA 的 `nvngx_dlssnr.dll` 不随包分发。
+
+          ### 汉化维护
+          补齐菜单侧栏、帧生成与低延迟、叠加层、NR 处理阶段和模型、预设读写、校准及比较结果。修复英文配置值被误译和部分中文缺字的问题。正式版扫描识别的 1,543 条界面文本无缺译或失效；包含机器翻译，不代表已在全部游戏中逐屏验证。
+          """
+          notes += f"\n[草稿 PR #4](https://github.com/{m['repo']}/pull/4) · [Windows 双版本构建](https://github.com/{m['repo']}/actions/runs/{m['runs'][0]['id']})\n\n### SHA-256\n"
+          notes += ''.join(f"- `{name}`：`{value[7:]}`\n" for name,value in digest.items())
+          release = api('/releases',dict(tag_name=m['tag'],name=m['title'],body=notes,target_commitish=m['head'],
+                                          draft=True,prerelease=False,make_latest='false'),'POST')
+          require(release['draft'] and release['tag_name']==m['tag'] and
+                  release['target_commitish']==m['head'], 'Unexpected draft')
+          path = '/releases/'+str(release['id'])
+          for asset in files.values():
+              subprocess.run(['gh','release','upload',m['tag'],str(asset),'--repo',m['repo']],check=True)
+          remote = api(path)
+          require(remote['draft'] and remote['tag_name']==m['tag'] and remote['target_commitish']==m['head'] and
+                  len(remote['assets'])==len(files), 'Changed draft or missing assets')
+          for a in remote['assets']:
+              require(a['name'] in files and a['state']=='uploaded' and a['size']==files[a['name']].stat().st_size
+                      and a['digest']==digest[a['name']], 'Uploaded asset verification failed')
+          require(api('/git/ref/heads/'+m['branch'])['object']['sha']==m['head'], 'PR changed during upload')
+          published = api(path,dict(draft=False,prerelease=False,make_latest='true'),'PATCH')
+          require(not published['draft'] and not published['prerelease'] and
+                  published['tag_name']==m['tag'], 'Unexpected release state')
+          print(published['html_url'])
