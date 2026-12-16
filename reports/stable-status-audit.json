@@ -1,0 +1,291 @@
+{
+  "static_sources": 201,
+  "missing_static": {},
+  "dynamic_compositions_for_manual_audit": [
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DeferredSr.cpp:322",
+      "expression": "std::string(\"private \") + g.upscaler->Name() + \" creation failed: \" + g.upscaler->Error() +\n                \"; clean SR frame retained\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DeferredSr.cpp:338",
+      "expression": "std::string(\"private \") + g.upscaler->Name() + \" created; waiting for a later submission epoch\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DeferredSr.cpp:640",
+      "expression": "std::string(\"private \") + g.upscaler->Name() + \" evaluation failed: \" + g.upscaler->Error() +\n            \"; clean SR frame retained\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DeferredSr.cpp:654",
+      "expression": "std::string(\"running: model -> private \") + g.upscaler->Name() +\n                \"; changes saved for the finished picture\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DeferredSr.cpp:718",
+      "expression": "\"running: \" + std::to_string(g.w) + \"x\" + std::to_string(g.h) + \" contribution -> private \" +\n            g.upscaler->Name() + \" -> \" + std::to_string(g.outW) + \"x\" + std::to_string(g.outH) + \"; applied after SR\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DenoiseFirst.cpp:332",
+      "expression": "std::string(\"1:1 \") + (g.privateRr ? \"RR\" : \"DLSS\") + \" creation failed: \" + g.denoiser->Error()"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DenoiseFirst.cpp:351",
+      "expression": "std::string(\"1:1 \") + (g.privateRr ? \"RR\" : \"DLSS\") + \" created; waiting for a later submission epoch\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DenoiseFirst.cpp:402",
+      "expression": "\"private DLSS SR creation failed: \" + g.enlarger->Error()"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DenoiseFirst.cpp:463",
+      "expression": "std::string(\"1:1 \") + (g.privateRr ? \"RR\" : \"DLSS\") + \" evaluation failed: \" + g.denoiser->Error()"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DenoiseFirst.cpp:569",
+      "expression": "\"private DLSS SR evaluation failed: \" + g.enlarger->Error()"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_DenoiseFirst.cpp:624",
+      "expression": "std::string(\"running: \") + (g.privateRr ? \"RR\" : \"DLSS\") + \" 1:1 -> NR -> \" + StepName(g.step) + detail"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Enlarge.cpp:112",
+      "expression": "std::string(\"Private \") + DlssNr::PrivateUpscalerName(backend) + \": \" + g.dlss->Error()"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Enlarge.cpp:237",
+      "expression": "\"Private DLSS SR: \" + g.dlss->Error()"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:100",
+      "expression": "\"; Pass \" + std::to_string(pass + i + 1) + \": re-applied\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:134",
+      "expression": "child.nr.failed ? child.nr.reason\n                                           : !child.enlargementStatus.empty() ? child.enlargementStatus\n                                           : child.nr.spatialFallback ? child.nr.spatialFallbackReason\n                                                                      : \"waiting for model initialization\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:138",
+      "expression": "\"Pass \" + std::to_string(pass + 1) + \": \" + reason"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:144",
+      "expression": "\"Pass \" + std::to_string(pass + 1) + \": \" +\n                                        std::to_string(child.nr.workWidth) + \"x\" + std::to_string(child.nr.workHeight)"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:149",
+      "expression": "std::string(\" (spatial fallback: \") + child.nr.spatialFallbackReason + \")\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Run.cpp:152",
+      "expression": "\" (spatial unavailable: \" + child.nr.spatialLayout.reason + \")\""
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:64",
+      "expression": "independentSpatialStatus.empty() ? \"Preparing independent pass profiles\"\n                                                        : independentSpatialStatus"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:69",
+      "expression": "\"Unavailable: \" + nr.spatialLayout.reason"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:71",
+      "expression": "std::string(\"Fallback to ordinary NR: \") + nr.spatialFallbackReason"
+    },
+    {
+      "location": "OptiScaler/shaders/dlssnr/DlssNr_Dx12_Status.cpp:73",
+      "expression": "\"DX12 peripheral compression: \" + std::to_string(nr.spatialLayout.ordinaryW) + \"x\" +\n                            std::to_string(nr.spatialLayout.ordinaryH) + \" -> \" +\n                            std::to_string(nr.spatialLayout.modelW) + \"x\" + std::to_string(nr.spatialLayout.modelH)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:71",
+      "expression": "std::format(\"Pass {}: DLSS enlargement requires the DX12 processing path.\", i + 1)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:119",
+      "expression": "std::format(\"Could not allocate Vulkan pass {}.\", i + 1)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:189",
+      "expression": "std::format(\"Pass {}: re-apply failed\", i + 2 - run)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:211",
+      "expression": "std::format(\"Pass {}: proxy clamp failed\", i + 1)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:261",
+      "expression": "std::format(\"Pass {}: {}\", i + 1,\n                    pass.model->state.failed ? pass.model->state.reason : \"waiting for model creation\")"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:286",
+      "expression": "std::format(\"Pass {}: proxy clamp failed\", i + 1)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:305",
+      "expression": "std::format(\"Pass {}: {}\", i + 1, pass.model->state.spatialStatus)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:535",
+      "expression": "depthInfo.ImageView == VK_NULL_HANDLE\n                                  ? \"Spatial compression unavailable: depth guide not captured\"\n                                  : \"Spatial compression unavailable: Vulkan shader pipeline failed\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNrFeature_Vk.cpp:546",
+      "expression": "std::format(\"Spatial compression {}x{} → {}x{} ({:.1f}% pixels)\", spatial.ordinaryW,\n                                              spatial.ordinaryH, spatial.modelW, spatial.modelH,\n                                              100.0 * double(spatial.modelW) * spatial.modelH /\n                                                  (double(spatial.ordinaryW) * spatial.ordinaryH))"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:180",
+      "expression": "\"Calibration did not start: \" + why"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:185",
+      "expression": "std::format(\"pass {} is not active. Choose an active pass in the pass tabs.\", request.pass + 1)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:187",
+      "expression": "std::format(\"pass {} re-applies the previous change and runs no model.\", request.pass + 1)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:272",
+      "expression": "\"Calibration stopped: \" + why + \" The settings are as they were.\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:327",
+      "expression": "std::format(\"Calibrating pass {}: {} measurements, likeness {} (started at {}).\", run.pass + 1,\n                                  run.solver.Trials(), Likeness(run.solver.BestLoss()),\n                                  Likeness(run.solver.FirstLoss()))"
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:422",
+      "expression": "\"Calibration stopped: \" + why + \" The settings are as they were.\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/DlssNr_Calibrate.cpp:291",
+      "expression": "std::format(\"Skin is {:.1f} % of the held frame, too little (or too much) to set the skin \"\n                                       \"and environment sliders: they were left as they were. Hold a frame with a \"\n                                       \"face in view.\",\n                                       run.mask.share * 100.0)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:295",
+      "expression": "info->paramCount ? \"(\" + name + \") passes its \" + std::to_string(info->paramCount) +\n                                     \" arguments one by one, not as one parameter block\"\n                               : \"(\" + name + \") has no parameter block\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:299",
+      "expression": "\"(\" + name + \") has a \" + std::to_string(size) + \"-byte parameter block\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:306",
+      "expression": "\"launch \" + std::to_string(at) + \" \" + why"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:467",
+      "expression": "\"FP8 model unavailable: \" + (set < kMaxSets && !s.sets[set].failure.empty()\n                                               ? s.sets[set].failure\n                                               : \"fp8/fp8_set\" + std::to_string(set) + \".txt and .bin\")"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:528",
+      "expression": "\"the evaluation ended after \" + std::to_string(a.index) +\n                                    \" launches, Model A's network has \" + std::to_string(set.launches.size())"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:531",
+      "expression": "std::to_string(a.replaced) + \" of the \" + std::to_string(set.weighted) +\n                                    \" weight records were the set's\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrFp8_Vk.cpp:535",
+      "expression": "\"FP8 set \" + std::to_string(a.set) + \": \" + a.reason"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrHost_Vk.cpp:18",
+      "expression": "std::string(operation) + \" failed (VkResult \" + std::to_string(result) + \")\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrHost_Vk.cpp:24",
+      "expression": "std::string(\"missing Vulkan device function \") + name + \"; enable NR before launching the game\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrHost_Vk.cpp:382",
+      "expression": "\"missing NVFP4 weights: \" + missing"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrHost_Vk.cpp:438",
+      "expression": "\"missing record for \" + op->name"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrHost_Vk.cpp:451",
+      "expression": "\"incompatible Vulkan kernel manifest for \" + op->name"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrHost_Vk.cpp:458",
+      "expression": "\"loading \" + file"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrHost_Vk.cpp:461",
+      "expression": "\"loading \" + pick->entry"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrHost_Vk.cpp:593",
+      "expression": "\"Vulkan NVFP4 \" + op->name + \": \" + op->fourBit->failure"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrNvfp4.cpp:97",
+      "expression": "\"Could not create native NR model: \" + std::string(e.what())"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrNvfp4.cpp:238",
+      "expression": "\"FAILED to load the FP8 models, so a pass that asks for one is not applied: \" + std::string(e.what())"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrNvfp4.cpp:245",
+      "expression": "\"loaded, assets \" + assets.string()"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrNvfp4.cpp:247",
+      "expression": "\"FAILED to load, so a pass that asks for a 4-bit model is not applied: \" + gEnableProblem"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrNvfp4.cpp:388",
+      "expression": "gHostOnly ? std::string(IsFp8(gEvaluatingPreset)\n                                            ? \"running: this pass is an FP8 model of ours on the own pass host\"\n                                            : \"running: this pass is an INT8 model of ours on the own pass host\")\n                : gFp8 ? \"running: this pass is an FP8 model of ours (NVIDIA's kernels with our weights) | \" + NrFp8::Status(false)\n                       : \"running: this pass is our 4-bit kernels | \" + NrSwin4::Status(false) + \" | \" + NrNet4::Status(false)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrNvfp4.cpp:403",
+      "expression": "std::string(\"FAILED: the pass asked for \") +\n            (gHostOnly ? (IsFp8(gEvaluatingPreset) ? \"an FP8\" : \"an INT8\") : gFp8 ? \"an FP8\" : \"a 4-bit\") +\n            \" model and it did not run, so the pass is not applied (no fallback to the original model): \" + gWhy"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrNvfp4.cpp:415",
+      "expression": "\"FAILED: \" + text + \"; the pass is not applied (no fallback to the original model)\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:624",
+      "expression": "std::string(\"Off: unexpected \") + CutName(static_cast<Cut>(c)) + \" handoff layout\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:653",
+      "expression": "std::string(\"Off: \") + CutName(static_cast<Cut>(c)) + \" consumer does not read the producer\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:864",
+      "expression": "\"Off: \" + why"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:876",
+      "expression": "\"Off: \" + why"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1336",
+      "expression": "\"the evaluation ended after \" + std::to_string(count) + \" launches\""
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1294",
+      "expression": "s.frameReason.empty() ? \"Off: first pass not recognised\" : s.frameReason"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1296",
+      "expression": "std::string(\"Off: \") + CutName(s.cut) + \" not supported for \" + VariantName(s.variant)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1308",
+      "expression": "std::string(\"Off: no snapshot of \") + CutName(s.cut)"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1376",
+      "expression": "\"Off after failure: \" + s.latchReason"
+    },
+    {
+      "location": "OptiScaler/dlssnr/NrPassBorrow.cpp:1383",
+      "expression": "\"Borrowing: \" + names + \" (\" + VariantName(s.variant) + \", \" +\n                       (s.templ.launches.front().ownedPlan ? \"native NVFP4\" : Tb::kVariants[s.variant].runtimeName) +\n                       \")\""
+    }
+  ],
+  "note": "Vendor/runtime error payloads and unrecognized future text intentionally fall back to English; this audit does not claim game-tested coverage."
+}

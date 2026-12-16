@@ -30,12 +30,12 @@
     "ImGui::CollapsingHeader": [0],
     "ImGui::Begin": [0],
     "ImGui::BeginChild": [0],
-    "ImGui::BeginCombo": [0],
+    "ImGui::BeginCombo": [0, 1],
     "ImGui::BeginListBox": [0],
     "ImGui::BeginTabItem": [0],
     "ImGui::BeginMenu": [0],
     "ImGui::MenuItem": [0],
-    "ImGui::SliderFloat": [0],
+    "ImGui::SliderFloat": [0, 4],
     "ImGui::SliderInt": [0],
     "ImGui::SliderScalar": [0],
     "ImGui::DragFloat": [0],
@@ -67,7 +67,10 @@
     "std::vector<MenuOption",
     "std::vector<MenuOption<",
     "const char* q[]",
-    "std::vector<FlagDefinition>"
+    "std::vector<FlagDefinition>",
+    "inputOptions =",
+    "outputOptions =",
+    "nvngxOptions ="
   ],
   "exclude_exact": [
     "",
@@ -95,7 +98,9 @@
     "HDR10",
     "DLAA"
   ],
-  "exclude_prefixes": ["##"],
+  "exclude_prefixes": [
+    "##"
+  ],
   "technical_regex": [
     "^[A-Za-z]:\\\\",
     "^(dxgi|winmm|version|dbghelp|d3d12|wininet|winhttp)\\.dll$",
@@ -104,11 +109,15 @@
   "scoped_calls": [
     {
       "glob": "OptiScaler/menu/*.cpp",
-      "calls": {"StrFmt": [0]}
+      "calls": {
+        "StrFmt": [0]
+      }
     },
     {
       "glob": "OptiScaler/dlssnr/**/*.cpp",
-      "calls": {"StrFmt": [0]}
+      "calls": {
+        "StrFmt": [0]
+      }
     },
     {
       "glob": "OptiScaler/dlssnr/DlssNr_MenuModel.cpp",
@@ -120,11 +129,15 @@
     },
     {
       "glob": "OptiScaler/dlssnr/DlssNr_MenuBlend.cpp",
-      "calls": {"slider": [0]}
+      "calls": {
+        "slider": [0]
+      }
     },
     {
       "glob": "OptiScaler/dlssnr/DlssNr_Menu*.cpp",
-      "calls": {"snprintf": [2]}
+      "calls": {
+        "snprintf": [2]
+      }
     },
     {
       "glob": "OptiScaler/dlssnr/DlssNr_PipelineUi.h",
@@ -132,24 +145,137 @@
         "tool": [0],
         "add": [2, 3]
       }
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+      "calls": {
+        "DeferredSlider": [0],
+        "Slider": [0],
+        "slider": [0],
+        "Checkbox": [0],
+        "std::strcmp": [1]
+      }
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
+      "calls": {
+        "ImGui::Combo": [0, 2]
+      }
+    },
+    {
+      "glob": "OptiScaler/menu/menu_common.cpp",
+      "calls": {
+        "SectionTitle": [0],
+        "AddDLSSRenderPreset": [0],
+        "AddDLSSDRenderPreset": [0],
+        "showHelp": [0],
+        "Keybind": [0],
+        "nvngxCombo": [0],
+        "RenderRatioOverrideSlider": [0],
+        "SliderUInt": [0],
+        "AddResourceBarrier": [0],
+        "scaleSlider": [0],
+        "colorEdit": [0],
+        "addBarrier": [0],
+        "flag": [0],
+        "pair": [0],
+        "row": [0],
+        "StatusFlag": [0],
+        ".Label": [0],
+        "ImGui::CalcTextSize": [0],
+        "ConfigCheckbox": [0, 2],
+        "optionCheckbox": [0, 2],
+        "L": [0, 1],
+        "drawTiming": [1],
+        "RenderRRUpscalerCombo": [2],
+        "RenderFGModeSlider": [1, 4],
+        "disable": [2]
+      }
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuPresets.cpp",
+      "calls": {
+        "PresetCombo": [0],
+        "Done": [1]
+      }
     }
   ],
   "scoped_literal_calls": [
     {
       "glob": "OptiScaler/dlssnr/DlssNr_PipelineUi.h",
-      "calls": {"add": 2}
+      "calls": {
+        "add": 2
+      }
+    },
+    {
+      "glob": "OptiScaler/menu/menu_common.cpp",
+      "calls": {
+        "ImGui::SliderFloat": 4
+      }
     }
   ],
   "return_literal_functions": [
     {
       "glob": "OptiScaler/dlssnr/DlssNr_PipelineUi.h",
-      "functions": ["SectionName"]
+      "functions": [
+        "SectionName"
+      ]
     }
   ],
   "literal_assignments": [
     {
       "glob": "OptiScaler/dlssnr/DlssNr_MenuOverlay.cpp",
-      "names": ["leftText", "rightText"]
+      "names": [
+        "leftText",
+        "rightText"
+      ]
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+      "names": [
+        "preview"
+      ]
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
+      "names": [
+        "runSuffix"
+      ]
+    },
+    {
+      "glob": "OptiScaler/menu/menu_common.cpp",
+      "names": [
+        "autoText",
+        "selectedAF",
+        "message",
+        "settingsCodeStatus",
+        "saveLabel",
+        "closeLabel",
+        "selectedFont",
+        "preview",
+        "currentMethod",
+        "spoofingText",
+        "currentIntCountStr",
+        "modeStr",
+        "disabledReason",
+        "autoTooltip",
+        "tooltip",
+        "fsr3DebugViewTooltip"
+      ]
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+      "names": [
+        "unavailable",
+        "kind"
+      ]
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuOverlay.cpp",
+      "names": [
+        "onText",
+        "offText"
+      ]
     }
   ],
   "vararg_literal_calls": {
@@ -161,14 +287,70 @@
     "ImGui::LabelText": 2,
     "ImGui::SetTooltip": 1
   },
-  "member_assignments": ["label", "tooltip"],
-  "nested_ui_calls": {"std::format": [0]},
+  "member_assignments": [
+    "label",
+    "tooltip"
+  ],
+  "nested_ui_calls": {
+    "std::format": [0]
+  },
   "c_string_array_globs": [
     "OptiScaler/menu/*.cpp",
-    "OptiScaler/dlssnr/**/*.cpp"
+    "OptiScaler/dlssnr/**/*.cpp",
+    "OptiScaler/dlssnr/DlssNr_Menu*.cpp",
+    "OptiScaler/dlssnr/DlssNr_PipelineUi.h"
   ],
-  "conditional_literal_calls": ["ScopedCollapsingHeader"],
+  "conditional_literal_calls": [
+    "ScopedCollapsingHeader",
+    "HelpMarker",
+    "ImGui::TextWrapped",
+    "ImGui::SetTooltip",
+    ".setContent",
+    "ShowTooltip",
+    "ShowHelpMarker",
+    "ImGui::Button",
+    "ImGui::BeginCombo"
+  ],
   "c_string_array_exclude_regex": [
     "^[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+$"
-  ]
+  ],
+  "scoped_format_calls": [
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuControls.cpp",
+      "calls": [
+        "std::format"
+      ]
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_Menu.cpp",
+      "calls": [
+        "std::format"
+      ]
+    },
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_MenuPresets.cpp",
+      "calls": [
+        "std::format"
+      ]
+    },
+    {
+      "glob": "OptiScaler/menu/menu_common.cpp",
+      "calls": [
+        "std::format"
+      ],
+      "include": [
+        "Doesn't support more than",
+        "{} off"
+      ]
+    }
+  ],
+  "scoped_rewrite_containers": [
+    {
+      "glob": "OptiScaler/dlssnr/DlssNr_PipelineUi.h",
+      "anchors": [
+        "const Label labels[]"
+      ]
+    }
+  ],
+  "scan_imgui_toasts": true
 }

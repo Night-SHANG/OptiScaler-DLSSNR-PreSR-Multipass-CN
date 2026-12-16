@@ -59,12 +59,58 @@ def render_header(catalog: dict, zh: dict) -> str:
     lines += ['};','inline constexpr std::size_t kTranslationCount = sizeof(kTranslations) / sizeof(kTranslations[0]);','} // namespace OptiScalerCN::Generated','']
     return '\n'.join(lines)
 
+def render_status_header(data: dict) -> str:
+    rows = data.get('entries', [])
+    seen = set()
+    lines = ['// Generated display-only status translations.', '#pragma once',
+             '#include "../StatusLocalization.h"', 'namespace OptiScalerCN::Generated {',
+             'inline constexpr Status::Entry kStatusTranslations[] = {']
+    # The runtime matches exact strings first, then scans the pattern table.
+    # A catch-all such as "Off: {}" must not shadow a more precise sentence.
+    for row in sorted(rows, key=lambda r: (bool(r.get("pattern")),
+                                           -len(r["source"].replace("{}", "")) if r.get("pattern") else 0)):
+        source, text = row['source'], row['text']
+        if source in seen or not text:
+            raise ValueError('duplicate or empty status translation')
+        if row.get('source_hash') != sha(source) or row.get('state') not in ('reviewed', 'machine_translated'):
+            raise ValueError('stale or invalid status translation')
+        seen.add(source)
+        pattern = row.get('pattern', False)
+        if pattern and (source.count('{}') != text.count('{}') or source == '{}' or '{}{}' in source):
+            raise ValueError('unsafe status template placeholders')
+        lines.append('    {"%s", "%s", %s},' % (c_bytes(source), c_bytes(text), 'true' if pattern else 'false'))
+    lines += ['};', '} // namespace OptiScalerCN::Generated', '']
+    return '\n'.join(lines)
+
+def render_glyph_header(catalog: dict, zh: dict, statuses: dict) -> str:
+    """The atlas must include dynamic statuses and options after embedded NULs."""
+    texts = []
+    for key, entry in catalog['entries'].items():
+        row = zh['entries'].get(key, {})
+        if (not entry.get('obsolete') and row.get('source_hash') == entry['source_hash']
+                and row.get('state') in ('reviewed', 'machine_translated')):
+            texts.append(row['text'])
+    texts.extend(row['text'] for row in statuses['entries'])
+    points = sorted({ord(c) for t in texts for c in t if ord(c) >= 0x80})
+    if any(p > 0xffff for p in points):
+        raise ValueError("unsupported non-BMP glyph in ImGui catalog")
+    rows = [', '.join(f'0x{p:04x}' for p in points[i:i+12]) for i in range(0, len(points), 12)]
+    return ('#pragma once\nnamespace OptiScalerCN::Generated {\n'
+            'inline constexpr unsigned int kGlyphs[] = {\n    ' + ',\n    '.join(rows)
+            + (', ' if points else '') + '0\n};\n}\n')
+
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--out',type=Path,required=True); ap.add_argument('--channel',choices=CHANNELS,default='master'); args=ap.parse_args()
     paths=localization_channel_paths(args.channel)
     cat=load_json(paths['catalog'],{}); zh=load_json(LOC/'zh-CN.json',{})
     rendered=render_header(cat, zh)
     args.out.parent.mkdir(parents=True,exist_ok=True); args.out.write_text(rendered,encoding='ascii')
+    status_data = load_json(LOC/'status.zh-CN.json', {})
+    status = render_status_header(status_data)
+    glyphs = render_glyph_header(cat, zh, status_data)
+    (args.out.parent/'Glyphs.generated.h').write_text(glyphs, encoding='ascii')
+    (args.out.parent/'Status.generated.h').write_text(status, encoding='ascii')
     count=sum(1 for e in cat.get('entries',{}).values() if not e.get('obsolete'))
     print(f'generated {count} entries -> {args.out}')
 if __name__=='__main__': main()

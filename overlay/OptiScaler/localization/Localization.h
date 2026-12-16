@@ -21,6 +21,8 @@
 #include <vector>
 
 #include "generated/Strings.generated.h"
+#include "generated/Status.generated.h"
+#include "generated/Glyphs.generated.h"
 
 namespace OptiScalerCN::Loc
 {
@@ -109,46 +111,26 @@ inline void ReadConfig()
 
 inline const Generated::TranslationEntry* ByKey(std::string_view key)
 {
-    for (const auto& e : Generated::kTranslations)
-        if (key == e.key) return &e;
-    return nullptr;
+    const auto first = Generated::kTranslations;
+    const auto last = first + Generated::kTranslationCount;
+    const auto found = std::lower_bound(first, last, key,
+        [](const Generated::TranslationEntry& row, std::string_view value) {
+            return std::string_view(row.key) < value;
+        });
+    return found != last && key == found->key ? found : nullptr;
 }
 
 inline const Generated::TranslationEntry* BySource(std::string_view source)
 {
+    const auto hash = Generated::HashSource(source);
     for (const auto& e : Generated::kTranslations)
-        if (source == e.source) return &e;
+        if (hash == e.source.value) return &e;
     return nullptr;
 }
 
 inline bool HasChineseTranslation(const Generated::TranslationEntry& e)
 {
     return activeLanguage == "zh-CN" && e.zh != nullptr && e.zh[0] != '\0';
-}
-
-inline bool NextUtf8Codepoint(std::string_view text, std::size_t& pos, unsigned long& cp)
-{
-    if (pos >= text.size()) return false;
-    const auto* data = reinterpret_cast<const unsigned char*>(text.data());
-    const unsigned char c0 = data[pos++];
-    if (c0 < 0x80) { cp = c0; return true; }
-
-    int extra = 0;
-    unsigned long value = 0;
-    if ((c0 & 0xE0) == 0xC0) { extra = 1; value = c0 & 0x1F; }
-    else if ((c0 & 0xF0) == 0xE0) { extra = 2; value = c0 & 0x0F; }
-    else if ((c0 & 0xF8) == 0xF0) { extra = 3; value = c0 & 0x07; }
-    else return false;
-
-    if (pos + static_cast<std::size_t>(extra) > text.size()) return false;
-    for (int i = 0; i < extra; ++i)
-    {
-        const unsigned char cx = data[pos++];
-        if ((cx & 0xC0) != 0x80) return false;
-        value = (value << 6) | (cx & 0x3F);
-    }
-    cp = value;
-    return true;
 }
 
 inline bool FontCoversCurrentChinese(const std::filesystem::path& path)
@@ -174,22 +156,13 @@ inline bool FontCoversCurrentChinese(const std::filesystem::path& path)
     }
 
     bool ok = true;
-    for (const auto& entry : Generated::kTranslations)
+    for (auto cp : Generated::kGlyphs)
     {
-        if (entry.zh == nullptr || entry.zh[0] == '\0') continue;
-        std::string_view text(entry.zh);
-        std::size_t pos = 0;
-        while (pos < text.size())
+        if (cp != 0 && FT_Get_Char_Index(face, static_cast<FT_ULong>(cp)) == 0)
         {
-            unsigned long cp = 0;
-            if (!NextUtf8Codepoint(text, pos, cp)) { ok = false; break; }
-            if (cp >= 0x80 && FT_Get_Char_Index(face, static_cast<FT_ULong>(cp)) == 0)
-            {
-                ok = false;
-                break;
-            }
+            ok = false;
+            break;
         }
-        if (!ok) break;
     }
 
     FT_Done_Face(face);
@@ -248,12 +221,42 @@ inline const char* T(std::string_view key, const char* englishFallback)
     return englishFallback;
 }
 
+// A display-only view into static data tables: no temporary c_str() lifetimes.
+inline const char* TC(const char* english)
+{
+    if (!english || !IsChineseActive()) return english;
+    if (const auto* e = detail::BySource(english); e && detail::HasChineseTranslation(*e)) return e->zh;
+    return english;
+}
+
 inline std::string TL(std::string_view english)
 {
     Initialize();
     if (detail::activeLanguage == "zh-CN")
         if (const auto* e = detail::BySource(english); e && detail::HasChineseTranslation(*e)) return e->zh;
     return std::string(english);
+}
+
+inline std::string DS(std::string_view english)
+{
+    Initialize();
+    const bool chinese = detail::activeLanguage == "zh-CN";
+    if (chinese && english.starts_with("Pass "))
+        return Status::PassChain(english, Generated::kStatusTranslations);
+    if (chinese && english.starts_with("Calibrated pass "))
+        return Status::Calibration(english, Generated::kStatusTranslations);
+    // Timing is appended by the upstream display accessor, never stored in logs.
+    const auto timing = english.find(" [1:1 pass ");
+    if (chinese && timing != std::string_view::npos)
+    {
+        const auto base = english.substr(0, timing);
+        const auto translated = Status::Translate(base, Generated::kStatusTranslations);
+        const auto suffix = english.substr(timing);
+        const auto translatedSuffix = Status::Translate(suffix, Generated::kStatusTranslations);
+        if (translated != base && translatedSuffix != suffix)
+            return translated + translatedSuffix;
+    }
+    return Status::Translate(english, Generated::kStatusTranslations, chinese);
 }
 
 template <typename... Args>
@@ -271,8 +274,8 @@ inline const ImWchar* BuildGlyphRanges(ImFontAtlas* atlas)
     ImFontGlyphRangesBuilder builder;
     builder.AddRanges(atlas->GetGlyphRangesDefault());
     if (detail::activeLanguage == "zh-CN")
-        for (const auto& e : Generated::kTranslations)
-            if (detail::HasChineseTranslation(e)) builder.AddText(e.zh);
+        for (auto cp : Generated::kGlyphs)
+            if (cp != 0) builder.AddChar(static_cast<ImWchar>(cp));
     builder.BuildRanges(&detail::glyphRanges);
     return detail::glyphRanges.Data;
 }

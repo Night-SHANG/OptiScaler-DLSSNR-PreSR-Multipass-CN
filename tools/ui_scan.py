@@ -4,11 +4,13 @@ from __future__ import annotations
 import fnmatch
 import re
 
+from presr_ui import presr_candidates
 from loclib import (
     Candidate,
     _string_literals_in_region,
     extract_string_expression,
     find_candidates,
+    find_container_candidates,
     find_matching,
     mask_cpp,
     should_exclude,
@@ -129,7 +131,7 @@ def find_assignment_literal_candidates(text: str, rel: str, rules: dict) -> list
         if not _scoped(rel, spec):
             continue
         for name in spec.get("names", []):
-            pattern = re.compile(r"\b" + re.escape(name) + r"\s*=")
+            pattern = re.compile(r"\b" + re.escape(name) + r"\s*\+?=(?!=)")
             for match in pattern.finditer(masked):
                 eq = masked.find("=", match.start(), match.end() + 1)
                 semi = masked.find(";", eq + 1) if eq >= 0 else -1
@@ -154,6 +156,29 @@ def find_assignment_literal_candidates(text: str, rel: str, rules: dict) -> list
     return out
 
 
+def find_scoped_format_candidates(text: str, rel: str, rules: dict) -> list[Candidate]:
+    """Capture deferred UI format expressions as whole calls for Loc::F."""
+    out = []
+    for spec in rules.get("scoped_format_calls", []):
+        if not _scoped(rel, spec):
+            continue
+        for name in spec.get("calls", []):
+            for masked, p, q, args in _call_matches(text, name):
+                if not args:
+                    continue
+                a, b = args[0]
+                source = extract_string_expression(text[a:b].strip())
+                if source is None or should_exclude(source, rules):
+                    continue
+                if 'include' in spec and not any(v in source for v in spec['include']):
+                    continue
+                # The masked prefix preserves whitespace and identifiers.
+                start = masked.rfind(name, 0, p)
+                out.append(Candidate(rel, f"nested:{name}", 0, source, start, q + 1,
+                                     text.count("\n", 0, start) + 1, text[start:q + 1], True))
+    return out
+
+
 def find_ui_candidates(text: str, rel: str, rules: dict) -> list[Candidate]:
     """Return every known user-visible UI candidate for one source file.
 
@@ -161,10 +186,19 @@ def find_ui_candidates(text: str, rel: str, rules: dict) -> list[Candidate]:
     narrowly-scoped data-flow cases used by the newer DLSS-NR UI without
     broadening generic helper names across the rendering codebase.
     """
+    if '"' not in text:
+        return []
     results = list(find_candidates(text, rel, rules))
+    results.extend(presr_candidates(text, rel, rules))
     results.extend(find_scoped_literal_call_candidates(text, rel, rules))
     results.extend(find_return_literal_candidates(text, rel, rules))
     results.extend(find_assignment_literal_candidates(text, rel, rules))
+    results.extend(find_scoped_format_candidates(text, rel, rules))
+    for spec in rules.get("scoped_rewrite_containers", []):
+        if _scoped(rel, spec):
+            for candidate in find_container_candidates(text, rel, {**rules, "scan_containers": spec["anchors"]}):
+                candidate.rewrite = True
+                results.append(candidate)
 
     uniq: dict[tuple[int, int], Candidate] = {}
     for candidate in results:
